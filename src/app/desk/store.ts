@@ -134,6 +134,8 @@ export type RequestView = {
   now: string;
   may: string[];
   viewer: Actor;
+  /** The request's pinned configuration, for labels and the choices an action form offers. */
+  cfg: DeskConfig;
 };
 
 async function view(tx: Tx, orgId: string, req: RequestRow, viewer: Actor, instant: Date, cache: Map<string, Promise<DeskConfig>>): Promise<RequestView> {
@@ -144,7 +146,7 @@ async function view(tx: Tx, orgId: string, req: RequestRow, viewer: Actor, insta
   const events = rows.map((e) => ({ seq: e.seq, name: e.name, at: e.at, actor: { id: e.actorId, role: e.actorRole as Role, team: e.actorTeam }, payload: e.payload as Record<string, unknown>, code: e.code }));
   const at = toDeskMinute(cfg.calendar, instant);
   const r = replay(cfg, events, at);
-  return { id: req.id, requesterId: req.requesterId, events, replay: r, clocks: clocksFromReplay(cfg, r, at), age: aging(cfg, events, at), now: formatDeskTime(at), may: mayNow(cfg, events, viewer, at), viewer };
+  return { id: req.id, requesterId: req.requesterId, events, replay: r, clocks: clocksFromReplay(cfg, r, at), age: aging(cfg, events, at), now: formatDeskTime(at), may: mayNow(cfg, events, viewer, at), viewer, cfg };
 }
 
 /** Everything about a request, derived at `now` from its log under its pinned configuration. */
@@ -196,4 +198,28 @@ export function listRequests(ctx: OrgCtx, opts: { now?: Date } = {}): Promise<{ 
 /** The caller's desk identity (PRD 12): what pages use to decide which views and links to show. */
 export function deskIdentity(ctx: OrgCtx): Promise<Actor> {
   return withOrg(ctx, async (tx) => (await identity(tx, ctx.orgId, ctx.userId))!, { atomic: false });
+}
+
+export type Person = { id: string; label: string; templateRole: string; desk: Actor; allocationBps: number; timeOff: { id: string; fromAt: string; toAt: string }[] };
+
+/** Every member with their desk identity now: names for the log, the assignee picker, capacity and the people page. */
+export function people(ctx: OrgCtx): Promise<Person[]> {
+  return withOrg(
+    ctx,
+    async (tx) => {
+      const ms = await tx.membership.findMany({
+        where: { orgId: ctx.orgId },
+        select: { userId: true, role: true, user: { select: { name: true, email: true } }, deskProfile: { select: { allocationBps: true, timeOff: { orderBy: { fromAt: 'asc' } } } } },
+        orderBy: { user: { email: 'asc' } },
+      });
+      const out: Person[] = [];
+      for (const m of ms) {
+        const desk = (await identity(tx, ctx.orgId, m.userId))!;
+        const p = m.deskProfile;
+        out.push({ id: m.userId, label: m.user.name ?? m.user.email, templateRole: m.role, desk, allocationBps: p?.allocationBps ?? 0, timeOff: (p?.timeOff ?? []).map((t) => ({ id: t.id, fromAt: t.fromAt, toAt: t.toAt })) });
+      }
+      return out;
+    },
+    { atomic: false },
+  );
 }

@@ -1,0 +1,12 @@
+{
+  "id": "event_support",
+  "label": "Event support",
+  "default_priority": "normal",
+  "fields": [
+    { "key": "title", "kind": "text", "required": true, "max_length": 120 },
+    { "key": "event_date", "kind": "date", "required": true },
+    { "key": "region", "kind": "enum", "required": true, "options": ["amer", "emea", "apac"] },
+    { "key": "expected_attendees", "kind": "integer", "required": false, "min": 1, "max": 100000 },
+    { "key": "brief", "kind": "long_text", "required": true, "max_length": 4000 }
+  ]
+}

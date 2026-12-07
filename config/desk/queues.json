@@ -1,0 +1,12 @@
+{
+  "illustrative": "Queues and teams are illustrative (PRD section 4.2).",
+  "queues": [
+    { "id": "campaign-ops", "team": "campaign-ops" },
+    { "id": "creative", "team": "creative" },
+    { "id": "data", "team": "data" },
+    { "id": "events", "team": "events" },
+    { "id": "events-emea", "team": "events" },
+    { "id": "intake-triage", "team": null },
+    { "id": "web", "team": "web" }
+  ]
+}

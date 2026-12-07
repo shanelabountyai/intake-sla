@@ -1,0 +1,13 @@
+{
+  "id": "email_campaign",
+  "label": "Email campaign",
+  "default_priority": "normal",
+  "fields": [
+    { "key": "title", "kind": "text", "required": true, "max_length": 120 },
+    { "key": "audience_size", "kind": "integer", "required": true, "min": 1, "max": 50000000 },
+    { "key": "send_date", "kind": "date", "required": true },
+    { "key": "region", "kind": "enum", "required": true, "options": ["amer", "emea", "apac"] },
+    { "key": "brief", "kind": "long_text", "required": true, "max_length": 4000 },
+    { "key": "landing_url", "kind": "url", "required": false }
+  ]
+}

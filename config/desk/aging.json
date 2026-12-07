@@ -1,0 +1,9 @@
+{
+  "illustrative": "The buckets are illustrative (PRD section 10).",
+  "buckets": [
+    { "label": "up to 1 day", "max_min": 480 },
+    { "label": "1 to 3 days", "max_min": 1440 },
+    { "label": "3 to 5 days", "max_min": 2400 },
+    { "label": "over 5 days", "max_min": null }
+  ]
+}

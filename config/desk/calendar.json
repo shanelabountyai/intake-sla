@@ -1,0 +1,16 @@
+{
+  "illustrative": "Every value in this file is illustrative (PRD section 7). Not a real business calendar.",
+  "id": "cal-desk",
+  "utc_offset_minutes": -360,
+  "week": {
+    "mon": [["09:00", "17:00"]],
+    "tue": [["09:00", "17:00"]],
+    "wed": [["09:00", "17:00"]],
+    "thu": [["09:00", "17:00"]],
+    "fri": [["09:00", "17:00"]],
+    "sat": [],
+    "sun": []
+  },
+  "closed_dates": ["2027-01-18"],
+  "special_hours": { "2027-01-22": [["09:00", "13:00"]] }
+}

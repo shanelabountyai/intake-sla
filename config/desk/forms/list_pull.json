@@ -1,0 +1,10 @@
+{
+  "id": "list_pull",
+  "label": "List pull",
+  "default_priority": "low",
+  "fields": [
+    { "key": "title", "kind": "text", "required": true, "max_length": 120 },
+    { "key": "needed_by", "kind": "date", "required": true },
+    { "key": "brief", "kind": "long_text", "required": true, "max_length": 4000 }
+  ]
+}

@@ -32,6 +32,8 @@ store, which calls the engines.
 | 3.5 | Team queue for staff and leads: their team's `triaged`, `in_progress`, `waiting_on_requester`; start (assignee picker of the team), deliver, return | `.../desk/team/` |
 | 3.6 | Manager views (PRD 10): breaches, at risk, aging, capacity (from `DeskProfile` and `TimeOff`), intake | `.../desk/manage/` |
 | 3.7 | Configuration: read-only view of each kind's current version and history; upload a JSON document for one kind (`writeConfig`, `org.update`); desk profiles and time off for managers | `.../desk/config/`, `.../desk/people/` |
+| 3.7a | Design brief (added 2026-12-07, D-046): direction, tokens, components, the rules that make exit criterion 3 pass | `docs/intake-sla/DESIGN-BRIEF.md` |
+| 3.7b | Implement the brief: one stylesheet, status pills, the request page layout, the phone layout of the tables; no dependency | `src/app/desk.css`, `src/app/layout.tsx`, desk pages |
 | 3.8 | e2e (production build): the lifecycle walk of exit criterion 1; the manager views against a fixed fixture org; each page at 390 px; the accessibility scan | `e2e/desk-*.spec.ts` |
 | 3.9 | `PHASE-4-PLAN.md`, `NEXT.md`, `DECISIONS.md`; stop | docs |
 

@@ -38,8 +38,12 @@ Shane chose to check before writing (**D-045**): a UI submit with field errors w
 
 **Not run:** the full e2e sweep (CI runs it), `foundation:check-modules`.
 
-### Next: finish 3.8, then 3.9 (fresh session, Opus)
+### Next: 3.7b (implement the design brief), then finish 3.8, then 3.9 (fresh session)
 
+0. **3.7b first:** implement `docs/intake-sla/DESIGN-BRIEF.md` section 6 (Shane asked for the brief and its
+   implementation at the right point: after the pages exist, before the 390 px and accessibility checks, D-046).
+   Model: Sonnet fits CSS and markup; the brief's decisions 1 to 3 are at their defaults. Keep `e2e/desk-lifecycle.spec.ts`
+   green; send Shane screenshots at 390 px and 1280 px, light and dark.
 1. `e2e/desk-manage.spec.ts`: exit criterion 2. Seed a fixed fixture org with past-dated events (as
    `tests/fixtures/app.ts` does) and compare the manager views with the engines at the printed `now`.
 2. Exit criterion 3: every desk page at 390 px with no horizontal page scroll; an accessibility scan. **No axe
@@ -51,6 +55,7 @@ Shane chose to check before writing (**D-045**): a UI submit with field errors w
 ### You:
 
 - **You:** nothing blocking. Optional: say whether an axe dev dependency is acceptable for the accessibility scan.
+- **You (optional):** DESIGN-BRIEF decisions 1 to 3 (ledger look, dark mode, app-wide base styles); defaults are in force.
 
 ---
 

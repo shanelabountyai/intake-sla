@@ -1,5 +1,20 @@
 # NEXT
 
+## ▶ 2026-12-07 (local, Sonnet): Phase 4 steps 4.1 to 4.5 built on `phase-4`, reviewed and merged (PR #5, D-052). Next: **step 4.6**. **Not deployed.**
+
+Built: `npm run seed:desk` (org `larkfield`, `--today`, `--reset`), `tests/integration/desk-seed.test.ts`,
+`e2e/desk-demo.spec.ts`, `docs/DEMO.md`, README rewrite, `docs/intake-sla/CLOSEOUT.md`. Decided: **D-050**, one
+foundation patch (`FOUNDATION_PATCHES.md`). The local dev database had no desk tables until this session applied the
+migrations. Gate output is in CLOSEOUT.md (`npm test` 774 passed / 25 skipped; e2e 20 passed).
+
+**Open (4.6):** exec brief, LinkedIn drafts, cost review; URLs go in `docs/RELEASE_NOTES.md`.
+
+### You:
+
+- **You:** nothing blocking. Optional: `CLAUDE.md`'s laptop setup line names `seed:demo` but not `seed:desk`.
+
+---
+
 ## ▶ 2026-12-07 (local, Sonnet): Phase 3 reviewed and merged (PR #4, D-049). Next: **Phase 4**, `docs/intake-sla/PHASE-4-PLAN.md`, in a fresh session from `main`. **Not deployed.**
 
 Review fixes (D-048): the manager page no longer fails when a size an open request holds is removed from the current

@@ -1,6 +1,80 @@
 # NEXT
 
-## ▶ 2026-12-07 (scheduled run, nobody watching): PRD, kickoff kit, Phase 0 clone and Phase 1 plan on branch `kickoff`. Draft PR #1, not merged. **Not deployed. Nothing of the desk is built.**
+## ▶ 2026-12-07 (local session with Shane): Phase 1 built on branch `phase-1`, draft PR #2. **Not deployed.** Stopped at the Phase 1 gate.
+
+Shane merged kickoff PR #1, accepted every default in force, and chose Opus for Phase 1 (D-029). Judgment calls made
+while building: D-030 to D-036.
+
+### What was built
+
+- **Configuration** (`config/desk/`, illustrative): calendar, SLA policy, sizes, capacity bands, aging buckets, queues
+  (new, D-033), routing rules, the keyword table, assist templates (new, D-033), six form definitions.
+- **Golden fixtures** (`fixtures/golden/`): **70 cases** in 8 families, transcribed from the PRD and committed before
+  any engine code; `MANIFEST.json` hashes them and the configuration (23 files). An independent reviewer found
+  0 defects (D-030).
+- **Engines** (`src/lib/desk/`, 12 files, imports only themselves and `zod`): desk time, calendar, forms, routing,
+  config loader, lifecycle replay, SLA clocks, capacity, aging, assist (`ModelPort`, `FakeModel`, fallback),
+  canonical JSON, integer helpers.
+- **Oracle** (`tools/`, Python stdlib): minute-flag calendar walk with `datetime`; 2,000 generated cases from seed
+  20261207 over 20 generated calendars (694 between, 676 add, 630 elapsed); answers committed.
+- **Scripts**: `test:desk`, `desk:lint` (TypeScript syntax-tree scan), `desk:eval`, `fixtures:check`.
+- **CI**: the Phase 1 commands and the oracle (own tests, plus regenerate-and-`cmp` of cases and answers) added as
+  steps to the existing `ci` job; nothing removed or reordered.
+- **`docs/intake-sla/PHASE-2-PLAN.md`**, with 4 decisions for Shane; **decision 1 must be settled before Phase 2.**
+
+### Gate output (local, this Mac, as printed)
+
+| Command | Exit | Printed |
+|---|---|---|
+| `npm run desk:eval` | 0 | `desk:eval: 70 cases, 70 match, 0 differ` |
+| `npm run desk:lint` | 0 | `desk:lint: 12 files under src/lib/desk, 0 problems` |
+| `npm run fixtures:check` | 0 | `fixtures:check: 23 files, 0 problems` |
+| `npx vitest run tests/desk` | 0 | `Test Files 11 passed (11)`, `Tests 319 passed (319)` |
+| `python3 -I -m unittest discover tools` | 0 | `Ran 4 tests` … `OK` (Python 3.14.6) |
+| oracle comparison (in `tests/desk/oracle.test.ts`) | 0 | 2,000 generated cases, seed 20261207: 0 disagreements |
+| `npm run typecheck` | 0 | (no output) |
+| `npm run lint` | 0 | `✖ 1 problem (0 errors, 1 warning)`: the template's unused `orgId` in `src/app/org-hooks.ts`, as at kickoff |
+| determinism | 0 | byte-identical over 70 golden outputs across two runs and 4 key-shuffled configurations (seeds 1, 2, 3, 20261207) |
+
+Counts in the tests: 1,600 lifecycle table cells (16 events × 10 states × 10 actor kinds) against a second
+transcription of PRD 4.2; 2,000 seeded calendar property cases (round trip, earliest, additivity); clock monotonicity
+walked every 7 minutes over all 40 golden clock requests. These are counts of agreement, not proof of correctness.
+
+**Not run locally:** `npm test` (the template suite needs `.env.test` and a local Postgres; neither exists on this
+Mac for intake-sla yet, and Phase 1 needs neither), `npm run build`, `npm run test:e2e`, `foundation:check-modules`.
+CI runs them.
+
+**CI on PR #2:** head `8f8326f` (all Phase 1 code, before the docs commits): `ci (off)` **pass** (3m11s), `modules-removed` **pass** (42s).
+In `ci (off)`, as printed: `desk:lint: 12 files under src/lib/desk, 0 problems`; `fixtures:check: 23 files, 0 problems`;
+`desk:eval: 70 cases, 70 match, 0 differ`; `test:desk` 11 files passed; the oracle step on `Python 3.14.4`, its 4 tests OK,
+and both regenerated files byte-identical to the committed ones (`cmp`); the full `vitest run` 54 files passed;
+Playwright `13 passed`. The result for the final head (docs only after `8f8326f`) is in the PR body.
+
+### Decisions for Shane (defaults in force)
+
+From `PHASE-2-PLAN.md`: (1) **a stopped clock's verdict: derive on read (default) or record it as a fact. Settle before
+Phase 2.** (2) Versioned configuration documents in the database. (3) One desk profile per membership. (4) Event
+payloads as JSON validated by the engine.
+
+### Next, in order
+
+1. Shane reviews PR #2 and answers Phase 2 decision 1. PR #2 touches no migration, so under D-009 it may be merged
+   when green.
+2. **Phase 2** in its own session from `docs/intake-sla/PHASE-2-PLAN.md`. Recommend Opus (permissions, append-only
+   log, the desk-time edge). It needs local Postgres set up first.
+
+### You:
+
+- **You:** answer Phase 2 decision 1 (a stopped clock's verdict), in `PHASE-2-PLAN.md`; the default is derive on read.
+- **You:** mark PR #2 ready when content; it may then be merged when green (D-009).
+- **You:** before Phase 2, set up the local test database for intake-sla (conventions → *Local test database setup*).
+- Done for you this session: port 9100 is now in the port table in `~/.claude/CLAUDE.md`.
+
+---
+
+## Earlier: 2026-12-07 scheduled run (kickoff)
+
+### 2026-12-07 (scheduled run, nobody watching): PRD, kickoff kit, Phase 0 clone and Phase 1 plan on branch `kickoff`. Draft PR #1, not merged. **Not deployed. Nothing of the desk is built.**
 
 Reading taken: the stored run prompt, as written. Judgment calls: D-001 to D-028 in `docs/intake-sla/DECISIONS.md`.
 

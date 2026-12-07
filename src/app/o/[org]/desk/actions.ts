@@ -10,6 +10,7 @@ import { Refused } from '@/core/errors';
 import { deskConfig, KINDS, writeConfig } from '@/app/desk/config-store';
 import { valuesFrom } from '@/app/desk/form-input';
 import { append, type Appended, submit } from '@/app/desk/store';
+import { validateSubmission } from '@/lib/desk/forms';
 import { DeskError } from '@/lib/desk/num';
 import { parseDeskTime } from '@/lib/desk/time';
 
@@ -35,12 +36,19 @@ const event = (name: string, shape: z.ZodRawShape) =>
     return done(ctx, name, await append(ctx, id, { name, payload }));
   });
 
-// Phase 3 decision 2 (a): one input per field, `f.<key>`, read by the current form definition. The request page shows
-// the result, including a rejected submit and its code.
+// Phase 3 decision 2 (a): one input per field, `f.<key>`, read by the current form definition. D-045: the engine's own
+// form check runs first; a submit it would reject writes nothing and comes back with the field errors and what was typed.
 export const submitRequest = orgAction(null, z.object({ type: word }).catchall(z.string().max(4000)), async (ctx, i) => {
   const { cfg } = await deskConfig(ctx);
   const form = typeof i.type === 'string' ? cfg.forms.get(i.type) : undefined;
-  const r = await submit(ctx, { type: i.type, values: form ? valuesFrom(form, i) : {} });
+  if (!form) throw new Refused('That form is no longer offered. Pick a form again.');
+  const values = valuesFrom(form, i);
+  const fieldErrors = validateSubmission(form, values);
+  if (fieldErrors.length) {
+    const raw = Object.fromEntries(Object.entries(i).filter(([k, v]) => k.startsWith('f.') && typeof v === 'string')) as Record<string, string>;
+    return { error: `Not submitted: ${fieldErrors.length} field${fieldErrors.length === 1 ? '' : 's'} to fix.`, fieldErrors, raw };
+  }
+  const r = await submit(ctx, { type: form.id, values });
   revalidatePath(desk(ctx), 'layout');
   redirect(`${desk(ctx)}/r/${r.requestId}`);
 });

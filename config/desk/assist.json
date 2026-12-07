@@ -1,0 +1,5 @@
+{
+  "illustrative": "Templates for the fake assist and its fallback (PRD section 13). Text only; nothing here is model output.",
+  "fake_brief_template": "Draft brief from an assist running on a fake model. Edit before submitting.\n\n{text}",
+  "fallback_brief_template": "Brief (written by the requester):\n\n{text}"
+}

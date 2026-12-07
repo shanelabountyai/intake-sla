@@ -11,6 +11,7 @@
     "fixtures/golden/routing.json": "09b2110b2b165d9db1d5278ea6a245377d754dce9b513f8c812aea14800968db",
     "config/desk/aging.json": "c493dca2c1d3dc8e688fe9a184255209f89564fbd7ebf3d347c184d951fab976",
     "config/desk/assist-keywords.json": "143153032b1c41ab9aafca5cddb6c2d4046d1fdd593d3c37042f769b7ffe22e9",
+    "config/desk/assist.json": "df97dd51d2b122274ec8806b424bc82d533df76a766bf07216a03b541f62f0d7",
     "config/desk/calendar.json": "72d0dcaad3605ad4d1184fac0d79edfbfc13115842eb3946fb75cd3f7717d72a",
     "config/desk/capacity.json": "85430f1d35a285204762afa7100b9f638c908a45f9b7fcad66c3ebbe4e1e0abc",
     "config/desk/forms/creative_asset.json": "3ae348a7245c4ef0195d89be9b194da83b3b5bb1603eef6216689f2954e69d42",

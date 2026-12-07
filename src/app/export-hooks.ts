@@ -7,6 +7,12 @@ import type { ExportTable } from '@/core/tenancy/export';
 //   { name: 'Booking', rows: (tx, orgId) => tx.booking.findMany({ where: { orgId }, select: { id: true, startsAt: true } }) },
 export const exportTables: readonly ExportTable[] = [
   ...moduleExportTables,
+  // intake-sla (Phase 2). None holds a sealed column or a token hash.
+  { name: 'DeskProfile', rows: (tx, orgId) => tx.deskProfile.findMany({ where: { orgId }, orderBy: { userId: 'asc' } }) },
+  { name: 'TimeOff', rows: (tx, orgId) => tx.timeOff.findMany({ where: { orgId }, orderBy: { id: 'asc' } }) },
+  { name: 'DeskConfigVersion', rows: (tx, orgId) => tx.deskConfigVersion.findMany({ where: { orgId }, orderBy: [{ kind: 'asc' }, { version: 'asc' }] }) },
+  { name: 'Request', rows: (tx, orgId) => tx.request.findMany({ where: { orgId }, orderBy: { submittedAt: 'asc' } }) },
+  { name: 'RequestEvent', rows: (tx, orgId) => tx.requestEvent.findMany({ where: { orgId }, orderBy: [{ requestId: 'asc' }, { seq: 'asc' }] }) },
 ];
 
 // An org-owned table left out on purpose, with the reason. INV-34 fails on any model with an orgId column that is in

@@ -16,8 +16,8 @@ export default async function Triage({ params }: { params: Promise<{ org: string
   const waiting = items.filter((i) => i.view?.replay.state === 'submitted' || i.view?.replay.state === 'needs_info');
   return (
     <main>
+      <DeskNav slug={ctx.slug} who={viewer} current="triage" />
       <h1>Triage</h1>
-      <DeskNav slug={ctx.slug} who={viewer} />
       <ComputedAt at={items.find((i) => i.view)?.view?.now} />
       <RequestTable slug={ctx.slug} items={waiting} names={names} caption="Submitted and needs-info requests, oldest first" />
       {waiting.length > 0 && (

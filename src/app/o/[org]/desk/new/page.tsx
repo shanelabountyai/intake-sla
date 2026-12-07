@@ -6,7 +6,7 @@ import { deskIdentity } from '@/app/desk/store';
 import { draftBrief, FakeModel, suggestType } from '@/lib/desk/assist';
 import { submitRequest } from '../actions';
 import { SubmitForm } from './form';
-import { DeskNav, words } from '../ui';
+import { DeskNav } from '../ui';
 
 export const metadata = { title: 'New request' };
 
@@ -26,8 +26,8 @@ export default async function NewRequest({ params, searchParams }: { params: Pro
     const s = text ? suggestType(cfg, port, text) : null;
     return (
       <main>
+        <DeskNav slug={ctx.slug} who={who} current="new" />
         <h1>New request</h1>
-        <DeskNav slug={ctx.slug} who={who} />
         <h2>Pick a form</h2>
         <ul>
           {[...cfg.forms.values()].map((f) => (
@@ -47,7 +47,7 @@ export default async function NewRequest({ params, searchParams }: { params: Pro
           <p>The assist is turned off (AI_ENABLED=0). Pick a form above.</p>
         )}
         {s && (
-          <section aria-live="polite">
+          <section aria-live="polite" className={s.type ? 'desk-fake' : undefined}>
             {s.type ? (
               <p>
                 <strong>Draft from a fake model</strong> (a keyword table, not an AI model): this reads like{' '}
@@ -65,11 +65,12 @@ export default async function NewRequest({ params, searchParams }: { params: Pro
   const draft = text ? draftBrief(cfg, port, form.id, text) : null;
   return (
     <main>
+      <DeskNav slug={ctx.slug} who={who} current="new" />
       <h1>New request: {form.label}</h1>
-      <DeskNav slug={ctx.slug} who={who} />
       <p><Link href={base}>Pick a different form</Link></p>
       {draft && (
-        <p role="note">
+        <p role="note" className="desk-fake">
+          <strong>{draft.fallback ? 'Draft from a template' : 'Draft from a fake model'}</strong>.{' '}
           The brief below is prefilled {draft.fallback ? 'from a fixed template with your own words' : 'by a fake model (a template, not an AI model)'}. Edit it before you submit.
         </p>
       )}

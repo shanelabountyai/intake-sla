@@ -22,13 +22,13 @@ export default async function Config({ params, searchParams }: { params: Promise
   const base = `/o/${ctx.slug}/desk/config`;
   return (
     <main>
+      <DeskNav slug={ctx.slug} who={who} current="config" />
       <h1>Configuration</h1>
-      <DeskNav slug={ctx.slug} who={who} />
       <p>Rules are data. The shipped values are illustrative. A change makes a new version: requests already submitted keep the versions they were submitted under.</p>
-      <ul>
+      <ul className="desk-kinds">
         {KINDS.map((k) => (
           <li key={k}>
-            <Link href={`${base}?kind=${k}`} aria-current={k === kind ? 'page' : undefined}>{words(k)}</Link>: version {versions[k]}
+            <Link href={`${base}?kind=${k}`} aria-current={k === kind ? 'page' : undefined}>{words(k)}</Link> <span className="desk-chip">version {versions[k]}</span>
           </li>
         ))}
       </ul>
@@ -40,15 +40,15 @@ export default async function Config({ params, searchParams }: { params: Promise
             <input type="hidden" name="kind" value={kind} />
             <label htmlFor="doc">The whole JSON document{kind === 'forms' ? ' (an array of every form)' : ''}</label>
             <br />
-            <textarea id="doc" name="doc" rows={16} style={{ width: '100%', fontFamily: 'monospace' }} defaultValue={JSON.stringify(history[0]?.doc ?? null, null, 2)} required />
+            <textarea id="doc" name="doc" rows={16} className="desk-doc" defaultValue={JSON.stringify(history[0]?.doc ?? null, null, 2)} required />
             <br />
-            <button type="submit">Save as version {versions[kind] + 1}</button>
+            <button type="submit" className="desk-primary">Save as version {versions[kind] + 1}</button>
           </ActionForm>
           <h3>History</h3>
           {history.map((h) => (
             <details key={h.version} open={h.version === history[0]?.version}>
               <summary>Version {h.version}, {h.createdAt.toISOString().slice(0, 16).replace('T', ' ')} UTC{h.createdById ? '' : ' (shipped default)'}</summary>
-              <pre style={{ overflowX: 'auto' }}>{JSON.stringify(h.doc, null, 2)}</pre>
+              <pre className="desk-doc">{JSON.stringify(h.doc, null, 2)}</pre>
             </details>
           ))}
         </section>

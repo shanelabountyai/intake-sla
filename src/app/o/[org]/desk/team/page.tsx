@@ -20,8 +20,8 @@ export default async function Team({ params }: { params: Promise<{ org: string }
   });
   return (
     <main>
+      <DeskNav slug={ctx.slug} who={viewer} current="team" />
       <h1>Team queue{viewer.team ? `: ${viewer.team}` : ''}</h1>
-      <DeskNav slug={ctx.slug} who={viewer} />
       <ComputedAt at={items.find((i) => i.view)?.view?.now} />
       {WORK.map((s) => (
         <section key={s}>

@@ -51,10 +51,16 @@ export default async function Manage({ params }: { params: Promise<{ org: string
 
   return (
     <main>
+      <DeskNav slug={ctx.slug} who={viewer} current="manage" />
       <h1>Manager views</h1>
-      <DeskNav slug={ctx.slug} who={viewer} />
       <ComputedAt at={read[0]?.view?.now} />
       {items.length > read.length && <p role="alert">{items.length - read.length} request(s) could not be read at this time and are left out.</p>}
+
+      <ul className="desk-index">
+        {([['breaches', 'Breaches', breaches.length], ['at-risk', 'At risk', atRisk.length], ['aging', 'Aging', open.filter((i) => i.view!.age).length], ['capacity', 'Capacity', caps.length], ['intake', 'Intake', intake.length]] as const).map(([id, label, n]) => (
+          <li key={id}><a href={`#${id}`}>{label}</a> ({n})</li>
+        ))}
+      </ul>
 
       <h2 id="breaches">Breaches</h2>
       <RequestTable slug={ctx.slug} items={breaches} names={names} caption="Open requests with a breached or missed clock" />
@@ -68,7 +74,7 @@ export default async function Manage({ params }: { params: Promise<{ org: string
       ))}
 
       <h2 id="capacity">Capacity</h2>
-      <div style={{ overflowX: 'auto' }}>
+      <div className="desk-scroll">
         <table>
           <caption>Per team, business hours{caps[0] ? ` from ${formatDeskTime(caps[0].window_from).replace('T', ' ')} to ${formatDeskTime(caps[0].window_to).replace('T', ' ')}` : ''} (illustrative sizes and bands)</caption>
           <thead><tr><th scope="col">Team</th><th scope="col">Available</th><th scope="col">Committed</th><th scope="col">Free</th><th scope="col">Utilisation</th><th scope="col">Band</th><th scope="col">Unsized intake</th></tr></thead>
@@ -80,7 +86,7 @@ export default async function Manage({ params }: { params: Promise<{ org: string
                 <td>{dur(c.committed_min)}</td>
                 <td>{c.free_min < 0 ? `−${dur(-c.free_min)}` : dur(c.free_min)}</td>
                 <td>{c.utilisation_bps === null ? '—' : `${Math.floor(c.utilisation_bps / 100)}%`}</td>
-                <td>{words(c.band)}</td>
+                <td><span className="desk-chip">{words(c.band)}</span></td>
                 <td>{c.unsized_intake}</td>
               </tr>
             ))}

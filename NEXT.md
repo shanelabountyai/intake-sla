@@ -1,5 +1,27 @@
 # NEXT
 
+## ▶ 2026-12-07 (local, Sonnet): step 3.7b built on `phase-3` (design brief implemented). Next: finish 3.8, then 3.9.
+
+`src/app/desk.css` (tokens, light and dark, element styles app-wide, `desk-` components), status pills and state
+chips, desk tabs with `aria-current`, request page in two columns, manager index with counts, no inline `style=` left in
+desk pages. No new dependency. Skipped: the optional capacity bar.
+
+| Command | Exit | Printed |
+|---|---|---|
+| `npm run desk:eval` | 0 | `desk:eval: 70 cases, 70 match, 0 differ` |
+| `npm run desk:lint` / `fixtures:check` / `foundation:drift` | 0 | `0 problems` / `0 problems` / `clean against v1.7.0` |
+| `npm run test:desk` | 0 | `Tests 334 passed (334)` |
+| `npm test` | 0 | `Tests 770 passed \| 25 skipped (795)` |
+| `npm run typecheck` / `lint` / `build:test` | 0 | lint: the template's 1 warning |
+| `e2e/desk-lifecycle.spec.ts` | 0 | `2 passed` |
+
+A throwaway spec (not committed) took 40 screenshots (10 desk screens, 390 and 1280 px, light and dark) and found no
+page wider than its viewport. Exit criterion 3 still needs that check committed, plus the accessibility scan. A
+contrast script over the token pairs printed a minimum of 5.36 (light) and 6.59 (dark). A manager session in e2e needs
+`User.totpEnrolledAt` and `Session.mfaAt` set (the template forces two-factor for owners).
+
+---
+
 ## ▶ 2026-12-07 (local, Opus): Phase 3 in progress on branch `phase-3`, draft PR. Steps 3.1 to 3.7 built, 3.8 half done. **Not deployed.**
 
 Shane merged Phase 2 through this session (PR #3, merge `7e8acd0`, D-044) and chose Opus for Phase 3. PHASE-3-PLAN

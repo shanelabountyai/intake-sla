@@ -50,7 +50,7 @@ export function SubmitForm({ action, type, fields, initial }: { action: (form: F
   return (
     <form action={submit}>
       {state?.error && <p role="alert">{state.error}</p>}
-      <fieldset key={JSON.stringify(raw)} disabled={pending} style={{ border: 0, margin: 0, padding: 0 }}>
+      <fieldset key={JSON.stringify(raw)} disabled={pending}>
         <input type="hidden" name="type" value={type} />
         {fields.map((f) => (
           <p key={f.key}>
@@ -60,10 +60,10 @@ export function SubmitForm({ action, type, fields, initial }: { action: (form: F
             </label>
             <br />
             <Input f={f} value={raw[`f.${f.key}`]} invalid={errs.has(f.key)} />
-            {errs.has(f.key) && <><br /><span id={`f.${f.key}-err`}>{words(f.key)} {MESSAGE[errs.get(f.key)!] ?? errs.get(f.key)}</span></>}
+            {errs.has(f.key) && <><br /><span id={`f.${f.key}-err`} className="desk-error">{words(f.key)} {MESSAGE[errs.get(f.key)!] ?? errs.get(f.key)}</span></>}
           </p>
         ))}
-        <button type="submit">Submit request</button>
+        <button type="submit" className="desk-primary">Submit request</button>
       </fieldset>
     </form>
   );

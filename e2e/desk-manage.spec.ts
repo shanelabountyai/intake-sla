@@ -31,7 +31,9 @@ const PEOPLE = [
   ['ann', 'scorekeeper', 'lead', 'campaign-ops', 10000],
   ['bo', 'scorekeeper', 'staff', 'campaign-ops', 5000],
 ] as const;
-const TIME_OFF = ['2027-01-04T00:00', '2027-01-05T00:00'] as const;
+// A week off starting tomorrow, so it always falls inside the capacity window.
+const day = (n: number) => `${new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10)}T00:00`;
+const TIME_OFF = [day(1), day(8)] as const;
 const requests: { id: string; events: DeskEvent[] }[] = [];
 
 const who = (name: string, role: Role, team: string | null = null) => ({ id: ids[name]!, role, team });
@@ -115,7 +117,7 @@ async function idsIn(page: Page, caption: string): Promise<string[]> {
 
 const dur = (min: number) => (min >= 60 ? `${Math.floor(min / 60)}h ${String(min % 60).padStart(2, '0')}m` : `${min}m`);
 
-test('the manager views show the engines’ numbers for the fixture org', async ({ page }) => {
+test('the manager views list the engines’ requests and show their capacity numbers for the fixture org', async ({ page }) => {
   await signIn(page, 'boss');
   await page.goto(`/o/${org.slug}/desk/manage`);
   const printed = (await page.locator('[data-desk-now]').getAttribute('data-desk-now'))!;

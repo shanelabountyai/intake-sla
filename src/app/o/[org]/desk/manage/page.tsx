@@ -38,8 +38,10 @@ export default async function Manage({ params }: { params: Promise<{ org: string
   const capRequests = open.map(({ id, view: v }) => {
     const r = v!.replay.request!;
     const queue = r.queue ?? route(cfg.routing, r.type, (v!.events[0]!.payload.values ?? {}) as Record<string, unknown>).queue;
-    return { id, queue, state: v!.replay.state!, size: r.size };
+    return { id, queue, state: v!.replay.state!, size: r.size, effort_min: r.size === null ? undefined : v!.cfg.sizes.get(r.size) };
   });
+  // A queue pinned on an old request may be gone from the current configuration: no team row can hold it.
+  const unplaced = capRequests.filter((r) => !cfg.queueTeam.has(r.queue)).length;
   const caps = teams.map((team) =>
     capacity(cfg, {
       team,
@@ -74,6 +76,7 @@ export default async function Manage({ params }: { params: Promise<{ org: string
       ))}
 
       <h2 id="capacity">Capacity</h2>
+      {unplaced > 0 && <p role="alert">{unplaced} open request(s) sit in a queue the current configuration no longer has, and are not counted below.</p>}
       <div className="desk-scroll">
         <table>
           <caption>Per team, business hours{caps[0] ? ` from ${formatDeskTime(caps[0].window_from).replace('T', ' ')} to ${formatDeskTime(caps[0].window_to).replace('T', ' ')}` : ''} (illustrative sizes and bands)</caption>

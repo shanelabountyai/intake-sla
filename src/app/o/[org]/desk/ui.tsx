@@ -61,6 +61,7 @@ export function RequestTable({ slug, items, names, caption }: { slug: string; it
             <th scope="col">State</th>
             <th scope="col">Priority</th>
             <th scope="col">Queue</th>
+            <th scope="col">Team</th>
             <th scope="col">Assignee</th>
             <th scope="col">First response</th>
             <th scope="col">Resolution</th>
@@ -76,13 +77,14 @@ export function RequestTable({ slug, items, names, caption }: { slug: string; it
                   <td data-label="State"><StateChip state={v.replay.state ?? 'not opened'} /></td>
                   <td data-label="Priority">{words(v.replay.request?.priority)}</td>
                   <td data-label="Queue">{words(v.replay.request?.queue)}</td>
+                  <td data-label="Team">{(v.replay.request?.queue && v.cfg.queueTeam.get(v.replay.request.queue)) || '—'}</td>
                   <td data-label="Assignee">{nameOf(names, v.replay.request?.assignee)}</td>
                   <td data-label="First response"><ClockText c={v.clocks.first_response} /></td>
                   <td data-label="Resolution"><ClockText c={v.clocks.resolution} /></td>
                   <td data-label="Age">{v.age ? `${words(v.age.bucket)} (${dur(v.age.age_min)})` : '—'}</td>
                 </>
               ) : (
-                <td colSpan={7} role="alert">Cannot be read at this time ({error}). The desk clock may be behind this request’s last event.</td>
+                <td colSpan={8} role="alert">Cannot be read at this time ({error}). The desk clock may be behind this request’s last event.</td>
               )}
             </tr>
           ))}

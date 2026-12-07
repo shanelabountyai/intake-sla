@@ -19,6 +19,10 @@ describe('capacity', () => {
     const a = capacity(cfg, { team: 'creative', now, horizon_days: 7, members: one([['2027-01-01T00:00', '2027-02-01T00:00']]), requests: [] });
     expect(a).toMatchObject({ available_min: 0, utilisation_bps: null, band: 'ok' });
   });
+  it('a size the current configuration no longer has is counted at the effort the request pinned (D-048)', () => {
+    const a = capacity(cfg, { team: 'events', now, horizon_days: 7, members: one([]), requests: [{ id: 'a', queue: 'events', state: 'triaged', size: 'GONE', effort_min: 90 }] });
+    expect(a.committed_min).toBe(90);
+  });
   it('only sized open work in the team\'s queues commits; unsized intake is counted', () => {
     const a = capacity(cfg, {
       team: 'events', now, horizon_days: 7, members: one([]),

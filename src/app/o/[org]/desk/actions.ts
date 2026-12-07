@@ -37,8 +37,8 @@ const event = (name: string, shape: z.ZodRawShape) =>
   });
 
 // Phase 3 decision 2 (a): one input per field, `f.<key>`, read by the current form definition. D-045: the engine's own
-// form check runs first; a submit it would reject writes nothing and comes back with the field errors and what was typed.
-export const submitRequest = orgAction(null, z.object({ type: word }).catchall(z.string().max(4000)), async (ctx, i) => {
+// form check runs first (the zod bound is only a size guard: `max_length` counts code points); a submit it would reject writes nothing and comes back with the field errors and what was typed.
+export const submitRequest = orgAction(null, z.object({ type: word }).catchall(z.string().max(100_000)), async (ctx, i) => {
   const { cfg } = await deskConfig(ctx);
   const form = typeof i.type === 'string' ? cfg.forms.get(i.type) : undefined;
   if (!form) throw new Refused('That form is no longer offered. Pick a form again.');

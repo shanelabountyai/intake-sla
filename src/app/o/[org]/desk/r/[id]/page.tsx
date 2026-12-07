@@ -81,7 +81,7 @@ function EventForm({ name, v, slug }: { name: string; v: RequestView; slug: stri
 export default async function RequestPage({ params }: { params: Promise<{ org: string; id: string }> }) {
   const ctx = await requireOrg((await params).org);
   const { id } = await params;
-  if (!/^[0-9a-f-]{36}$/i.test(id)) notFound(); // not a uuid: the uuid column would throw
+  if (!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id)) notFound(); // not a uuid: the uuid column would throw
   let v: RequestView;
   try {
     v = await requestView(ctx, id);

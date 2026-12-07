@@ -49,7 +49,7 @@ async function signIn(page: Page, who: string) {
   await page.waitForURL((u) => !u.pathname.startsWith('/demo'));
 }
 
-/** The clocks on the request page equal the engine's, from the stored log, at the desk time the page printed. */
+/** Each running clock's status and due time on the request page equal the engine's, from the stored log, at the desk time the page printed. */
 async function expectClocksMatchEngine(page: Page, requestId: string) {
   const now = await page.locator('[data-desk-now]').getAttribute('data-desk-now');
   const { rows } = await db.query('SELECT seq, name, at, "actorId", "actorRole", "actorTeam", payload FROM "RequestEvent" WHERE "requestId" = $1 ORDER BY seq', [requestId]);
@@ -74,7 +74,7 @@ async function send(page: Page, event: string, fill: (s: ReturnType<Page['getByR
   await expect(page.locator('tr[data-code]').last()).toHaveAttribute('data-code', 'OK');
 }
 
-test('a request goes from submit to closed, and the clocks match the engine at every step', async ({ page }) => {
+test('a request goes from submit to closed, and clock status and due time match the engine at every step', async ({ page }) => {
   test.setTimeout(120_000);
   const base = `/o/${org.slug}/desk`;
 
@@ -103,7 +103,7 @@ test('a request goes from submit to closed, and the clocks match the engine at e
   await expect(page.locator('[data-state]')).toHaveAttribute('data-state', 'needs_info');
   await expectClocksMatchEngine(page, requestId);
 
-  // Requester: provide it. Only the events the engine would accept from them are offered.
+  // Requester: provide it. A triage action is not offered to them.
   await signIn(page, 'req');
   await page.goto(`${base}/r/${requestId}`);
   await expect(page.getByRole('button', { name: 'accept', exact: true })).toHaveCount(0);

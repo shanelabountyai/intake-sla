@@ -1,6 +1,19 @@
 # NEXT
 
-## ▶ 2026-12-07 (local, Sonnet): Phase 3 built: 3.8 and 3.9 done on `phase-3`. Next: merge PR #4, then Phase 4. **Not deployed.**
+## ▶ 2026-12-07 (local, Sonnet): Phase 3 reviewed and merged (PR #4, D-049). Next: **Phase 4**, `docs/intake-sla/PHASE-4-PLAN.md`, in a fresh session from `main`. **Not deployed.**
+
+Review fixes (D-048): the manager page no longer fails when a size an open request holds is removed from the current
+configuration; request tables gained a Team column. After them: `test:desk` 335 passed, `npm test` 771 passed /
+25 skipped, full e2e 19 passed. Still narrow: the e2e specs compare status, due time, request lists and capacity
+numbers, not each row's used or remaining minutes.
+
+### You:
+
+- **You:** nothing blocking. Optional: an axe dev dependency; PHASE-4-PLAN decision 1 (default (a)).
+
+---
+
+## ▶ 2026-12-07 (local, Sonnet): Phase 3.8 and 3.9, before the review.
 
 `e2e/desk-manage.spec.ts`: manager views compared with the engines on a fixture org (exit criterion 2); every desk
 page at 390 px and a small structural check, not axe (criterion 3, **D-047**); submit works and the assist's presence
@@ -18,12 +31,6 @@ matches `AI_ENABLED` (criterion 4). The check found one table with no name on th
 | `AI_ENABLED=0 npm run test:e2e -- e2e/desk-manage.spec.ts` | 0 | `4 passed` |
 
 **Not run:** `foundation:check-modules` (CI runs it).
-
-### You:
-
-- **You:** merge PR #4, or ask a fresh session to review and merge it (D-009: the run that wrote it does not merge it,
-  and an independent review has not been done).
-- **You (optional):** an axe dev dependency; PHASE-4-PLAN decision 1.
 
 ---
 

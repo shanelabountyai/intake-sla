@@ -2,6 +2,14 @@
 
 > Cloned from saas-foundation v1.7.0. Port 9100. Upgrade with `npm run foundation:status`; template-owned paths are listed in the template's plan §3.2.
 
+**intake-sla: Campaign Intake & SLA Desk.** A marketing-operations request desk: typed intake forms, routing rules held as data, a request lifecycle replayed from an append-only event log, SLA clocks that count business minutes and pause while the desk waits on the requester, a capacity view of team load against available hours, and manager views of breaches, at-risk work and aging. An optional AI assist (suggest a form type, draft a brief) sits behind a fake model with a template fallback.
+
+> **intake-sla is a learning and portfolio project. It is not deployed and nobody has used it.** Every person, company, request and address in it is invented. Every SLA target, size, capacity band and calendar in it is an illustrative value chosen for the examples, not a benchmark or a recommendation. The AI assist runs on a fake model: this repository makes no model call and holds no API key. Nothing is sent: no email, SMS or chat message leaves it. Built by Lab Intelligence as a build-log project.
+
+**Status (2026-12-07): specified, not built.** The PRD, the plans and the foundation clone are here; none of the desk exists yet. What it is and how it will be built: `docs/intake-sla/PRD.md`, `docs/intake-sla/IMPLEMENTATION_PLAN.md`, `docs/intake-sla/PHASE-1-PLAN.md` and `CLAUDE.md`. Everything below this line is the saas-foundation template's README.
+
+---
+
 A Next.js 16 + Prisma 7 + Postgres template with the parts every multi-tenant app rebuilds: magic-link sign-in with TOTP,
 orgs and roles, one authorization path, an append-only audit log, share links, cron, and optional billing (Stripe) and
 notifications (SMS). Its safety rules are executable: `tests/invariants/` holds INV-01 to INV-28, and CI fails if one breaks.

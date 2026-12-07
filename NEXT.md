@@ -57,7 +57,7 @@ written directly, reads back equal (D-041). These are counts of agreement, not p
 
 - **You:** review the Phase 2 PR, mark it ready and merge it (migrations, so D-009 leaves it to you).
 - **You (optional):** answer PHASE-3-PLAN decisions 1 to 3; the defaults are in force.
-- **You (optional):** D-038's open question, `submit` vs `accept` version, is now D-039: everything pins at `submit`.
+- Settled in session: D-039 (pin every config kind at submit) confirmed by you, recorded as D-043.
 
 ---
 

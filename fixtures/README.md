@@ -12,6 +12,6 @@ change. Expected values are frozen (CLAUDE.md non-negotiable 9): if an engine di
 `NEXT.md` with both derivations, and the fixture is not edited.
 
 The transcription was committed before any engine code existed, and an independent reviewer, given only the PRD and
-these files, checked all 69 cases: 0 findings (DECISIONS D-030).
+these files, checked every case and every PRD example: 0 findings (DECISIONS D-030). The files hold 70 cases.
 
 `generated/` (step 1.13) holds seeded cases and the Python oracle's answers for them.

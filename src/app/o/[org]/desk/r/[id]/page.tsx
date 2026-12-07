@@ -192,7 +192,7 @@ export default async function RequestPage({ params }: { params: Promise<{ org: s
 
           <h2>SLA clocks</h2>
           <div className="desk-scroll">
-            <table className="desk-stack">
+            <table className="desk-stack" aria-label="SLA clocks">
               <thead><tr><th scope="col">Clock</th><th scope="col">Status</th><th scope="col">Used</th><th scope="col">Remaining</th><th scope="col">Due (desk time)</th><th scope="col">Threshold</th></tr></thead>
               <tbody>
                 <ClockRow name="First response" c={v.clocks.first_response} />

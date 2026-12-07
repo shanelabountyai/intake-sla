@@ -1,0 +1,2878 @@
+{
+  "family": "clocks",
+  "source": "docs/intake-sla/PRD.md section 8.4",
+  "cases": [
+    {
+      "id": "WE-07",
+      "note": "accept at Mon 13:30",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-04T10:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "accept",
+            "at": "2027-01-04T13:30",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "normal"
+            }
+          }
+        ],
+        "now": "2027-01-04T13:30"
+      },
+      "expect": {
+        "first_response": {
+          "elapsed_min": 210,
+          "status": "met",
+          "remaining_min": 30,
+          "due_at": "2027-01-04T14:00"
+        }
+      }
+    },
+    {
+      "id": "WE-08/due",
+      "note": "after set_priority urgent",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-04T16:30",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "set_priority",
+            "at": "2027-01-04T16:40",
+            "actor": {
+              "id": "u-mgr",
+              "role": "manager"
+            },
+            "payload": {
+              "priority": "urgent"
+            }
+          }
+        ],
+        "now": "2027-01-04T16:40"
+      },
+      "expect": {
+        "first_response": {
+          "due_at": "2027-01-05T09:30"
+        }
+      }
+    },
+    {
+      "id": "WE-08/09:30",
+      "note": "now Tue 09:30",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-04T16:30",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "set_priority",
+            "at": "2027-01-04T16:40",
+            "actor": {
+              "id": "u-mgr",
+              "role": "manager"
+            },
+            "payload": {
+              "priority": "urgent"
+            }
+          }
+        ],
+        "now": "2027-01-05T09:30"
+      },
+      "expect": {
+        "first_response": {
+          "elapsed_min": 60,
+          "remaining_min": 0,
+          "status": "at_risk"
+        }
+      }
+    },
+    {
+      "id": "WE-08/09:31",
+      "note": "now Tue 09:31",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-04T16:30",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "set_priority",
+            "at": "2027-01-04T16:40",
+            "actor": {
+              "id": "u-mgr",
+              "role": "manager"
+            },
+            "payload": {
+              "priority": "urgent"
+            }
+          }
+        ],
+        "now": "2027-01-05T09:31"
+      },
+      "expect": {
+        "first_response": {
+          "elapsed_min": 61,
+          "over_by_min": 1,
+          "status": "breached"
+        }
+      }
+    },
+    {
+      "id": "WE-08/accept-09:30",
+      "note": "accept arrives Tue 09:30",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-04T16:30",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "set_priority",
+            "at": "2027-01-04T16:40",
+            "actor": {
+              "id": "u-mgr",
+              "role": "manager"
+            },
+            "payload": {
+              "priority": "urgent"
+            }
+          },
+          {
+            "seq": 3,
+            "name": "accept",
+            "at": "2027-01-05T09:30",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "urgent"
+            }
+          }
+        ],
+        "now": "2027-01-05T09:30"
+      },
+      "expect": {
+        "first_response": {
+          "status": "met"
+        }
+      }
+    },
+    {
+      "id": "WE-08/accept-09:31",
+      "note": "accept arrives Tue 09:31",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-04T16:30",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "set_priority",
+            "at": "2027-01-04T16:40",
+            "actor": {
+              "id": "u-mgr",
+              "role": "manager"
+            },
+            "payload": {
+              "priority": "urgent"
+            }
+          },
+          {
+            "seq": 3,
+            "name": "accept",
+            "at": "2027-01-05T09:31",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "urgent"
+            }
+          }
+        ],
+        "now": "2027-01-05T09:31"
+      },
+      "expect": {
+        "first_response": {
+          "status": "missed"
+        }
+      }
+    },
+    {
+      "id": "WE-09/due",
+      "note": "after set_priority high",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-09T14:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "set_priority",
+            "at": "2027-01-09T14:05",
+            "actor": {
+              "id": "u-mgr",
+              "role": "manager"
+            },
+            "payload": {
+              "priority": "high"
+            }
+          }
+        ],
+        "now": "2027-01-09T14:05"
+      },
+      "expect": {
+        "first_response": {
+          "due_at": "2027-01-11T11:00"
+        }
+      }
+    },
+    {
+      "id": "WE-09/10:35",
+      "note": "now Mon 10:35",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-09T14:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "set_priority",
+            "at": "2027-01-09T14:05",
+            "actor": {
+              "id": "u-mgr",
+              "role": "manager"
+            },
+            "payload": {
+              "priority": "high"
+            }
+          }
+        ],
+        "now": "2027-01-11T10:35"
+      },
+      "expect": {
+        "first_response": {
+          "elapsed_min": 95,
+          "remaining_min": 25,
+          "status": "on_track"
+        }
+      }
+    },
+    {
+      "id": "WE-09/10:36",
+      "note": "now Mon 10:36",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-09T14:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "set_priority",
+            "at": "2027-01-09T14:05",
+            "actor": {
+              "id": "u-mgr",
+              "role": "manager"
+            },
+            "payload": {
+              "priority": "high"
+            }
+          }
+        ],
+        "now": "2027-01-11T10:36"
+      },
+      "expect": {
+        "first_response": {
+          "elapsed_min": 96,
+          "remaining_min": 24,
+          "status": "at_risk"
+        }
+      }
+    },
+    {
+      "id": "WE-09/10:40",
+      "note": "now Mon 10:40",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-09T14:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "set_priority",
+            "at": "2027-01-09T14:05",
+            "actor": {
+              "id": "u-mgr",
+              "role": "manager"
+            },
+            "payload": {
+              "priority": "high"
+            }
+          }
+        ],
+        "now": "2027-01-11T10:40"
+      },
+      "expect": {
+        "first_response": {
+          "elapsed_min": 100,
+          "remaining_min": 20,
+          "status": "at_risk"
+        }
+      }
+    },
+    {
+      "id": "WE-10/needs_info",
+      "note": "now Tue 12:00, in needs_info",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-04T10:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "request_info",
+            "at": "2027-01-04T11:00",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "question": "Which segment should receive it?"
+            }
+          }
+        ],
+        "now": "2027-01-05T12:00"
+      },
+      "expect": {
+        "first_response": {
+          "elapsed_min": 60,
+          "status": "met"
+        },
+        "resolution": {
+          "elapsed_min": 60,
+          "remaining_min": 2340,
+          "status": "paused",
+          "due_at": null
+        }
+      }
+    },
+    {
+      "id": "WE-10/in_progress",
+      "note": "now Wed 12:00, in in_progress",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-04T10:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "request_info",
+            "at": "2027-01-04T11:00",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "question": "Which segment should receive it?"
+            }
+          },
+          {
+            "seq": 3,
+            "name": "provide_info",
+            "at": "2027-01-05T14:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {}
+          },
+          {
+            "seq": 4,
+            "name": "accept",
+            "at": "2027-01-05T15:00",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "normal"
+            }
+          },
+          {
+            "seq": 5,
+            "name": "start",
+            "at": "2027-01-06T09:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "assignee": {
+                "id": "u-staff",
+                "role": "staff",
+                "team": "campaign-ops"
+              }
+            }
+          }
+        ],
+        "now": "2027-01-06T12:00"
+      },
+      "expect": {
+        "resolution": {
+          "elapsed_min": 420,
+          "remaining_min": 1980,
+          "status": "on_track",
+          "due_at": "2027-01-12T13:00"
+        }
+      }
+    },
+    {
+      "id": "WE-10/closed",
+      "note": "after accept_delivery",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-04T10:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "request_info",
+            "at": "2027-01-04T11:00",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "question": "Which segment should receive it?"
+            }
+          },
+          {
+            "seq": 3,
+            "name": "provide_info",
+            "at": "2027-01-05T14:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {}
+          },
+          {
+            "seq": 4,
+            "name": "accept",
+            "at": "2027-01-05T15:00",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "normal"
+            }
+          },
+          {
+            "seq": 5,
+            "name": "start",
+            "at": "2027-01-06T09:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "assignee": {
+                "id": "u-staff",
+                "role": "staff",
+                "team": "campaign-ops"
+              }
+            }
+          },
+          {
+            "seq": 6,
+            "name": "deliver",
+            "at": "2027-01-07T12:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {}
+          },
+          {
+            "seq": 7,
+            "name": "accept_delivery",
+            "at": "2027-01-08T10:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {}
+          }
+        ],
+        "now": "2027-01-08T10:00"
+      },
+      "expect": {
+        "first_response": {
+          "elapsed_min": 60,
+          "status": "met"
+        },
+        "resolution": {
+          "elapsed_min": 900,
+          "status": "met"
+        }
+      }
+    },
+    {
+      "id": "WE-11/due",
+      "note": "after start",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-14T13:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "accept",
+            "at": "2027-01-14T13:20",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "urgent"
+            }
+          },
+          {
+            "seq": 3,
+            "name": "start",
+            "at": "2027-01-14T14:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "assignee": {
+                "id": "u-staff",
+                "role": "staff",
+                "team": "campaign-ops"
+              }
+            }
+          }
+        ],
+        "now": "2027-01-14T14:00"
+      },
+      "expect": {
+        "resolution": {
+          "due_at": "2027-01-15T13:00"
+        }
+      }
+    },
+    {
+      "id": "WE-11/11:23",
+      "note": "now Fri 11:23",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-14T13:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "accept",
+            "at": "2027-01-14T13:20",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "urgent"
+            }
+          },
+          {
+            "seq": 3,
+            "name": "start",
+            "at": "2027-01-14T14:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "assignee": {
+                "id": "u-staff",
+                "role": "staff",
+                "team": "campaign-ops"
+              }
+            }
+          }
+        ],
+        "now": "2027-01-15T11:23"
+      },
+      "expect": {
+        "resolution": {
+          "elapsed_min": 383,
+          "remaining_min": 97,
+          "status": "on_track"
+        }
+      }
+    },
+    {
+      "id": "WE-11/11:24",
+      "note": "now Fri 11:24",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-14T13:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "accept",
+            "at": "2027-01-14T13:20",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "urgent"
+            }
+          },
+          {
+            "seq": 3,
+            "name": "start",
+            "at": "2027-01-14T14:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "assignee": {
+                "id": "u-staff",
+                "role": "staff",
+                "team": "campaign-ops"
+              }
+            }
+          }
+        ],
+        "now": "2027-01-15T11:24"
+      },
+      "expect": {
+        "resolution": {
+          "remaining_min": 96,
+          "status": "at_risk"
+        }
+      }
+    },
+    {
+      "id": "WE-11/13:00",
+      "note": "now Fri 13:00",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-14T13:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "accept",
+            "at": "2027-01-14T13:20",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "urgent"
+            }
+          },
+          {
+            "seq": 3,
+            "name": "start",
+            "at": "2027-01-14T14:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "assignee": {
+                "id": "u-staff",
+                "role": "staff",
+                "team": "campaign-ops"
+              }
+            }
+          }
+        ],
+        "now": "2027-01-15T13:00"
+      },
+      "expect": {
+        "resolution": {
+          "elapsed_min": 480,
+          "remaining_min": 0,
+          "status": "at_risk"
+        }
+      }
+    },
+    {
+      "id": "WE-11/13:01",
+      "note": "now Fri 13:01",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-14T13:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "accept",
+            "at": "2027-01-14T13:20",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "urgent"
+            }
+          },
+          {
+            "seq": 3,
+            "name": "start",
+            "at": "2027-01-14T14:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "assignee": {
+                "id": "u-staff",
+                "role": "staff",
+                "team": "campaign-ops"
+              }
+            }
+          }
+        ],
+        "now": "2027-01-15T13:01"
+      },
+      "expect": {
+        "resolution": {
+          "elapsed_min": 481,
+          "over_by_min": 1,
+          "status": "breached"
+        }
+      }
+    },
+    {
+      "id": "WE-11/deliver",
+      "note": "at deliver, Fri 15:00",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-14T13:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "accept",
+            "at": "2027-01-14T13:20",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "urgent"
+            }
+          },
+          {
+            "seq": 3,
+            "name": "start",
+            "at": "2027-01-14T14:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "assignee": {
+                "id": "u-staff",
+                "role": "staff",
+                "team": "campaign-ops"
+              }
+            }
+          },
+          {
+            "seq": 4,
+            "name": "deliver",
+            "at": "2027-01-15T15:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {}
+          }
+        ],
+        "now": "2027-01-15T15:00"
+      },
+      "expect": {
+        "resolution": {
+          "elapsed_min": 600,
+          "over_by_min": 120
+        }
+      }
+    },
+    {
+      "id": "WE-11/delivered",
+      "note": "now Tue 09:10, in delivered",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-14T13:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "accept",
+            "at": "2027-01-14T13:20",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "urgent"
+            }
+          },
+          {
+            "seq": 3,
+            "name": "start",
+            "at": "2027-01-14T14:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "assignee": {
+                "id": "u-staff",
+                "role": "staff",
+                "team": "campaign-ops"
+              }
+            }
+          },
+          {
+            "seq": 4,
+            "name": "deliver",
+            "at": "2027-01-15T15:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {}
+          }
+        ],
+        "now": "2027-01-19T09:10"
+      },
+      "expect": {
+        "resolution": {
+          "elapsed_min": 600,
+          "status": "breached"
+        }
+      }
+    },
+    {
+      "id": "WE-11/closed",
+      "note": "after accept_delivery",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-14T13:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "accept",
+            "at": "2027-01-14T13:20",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "urgent"
+            }
+          },
+          {
+            "seq": 3,
+            "name": "start",
+            "at": "2027-01-14T14:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "assignee": {
+                "id": "u-staff",
+                "role": "staff",
+                "team": "campaign-ops"
+              }
+            }
+          },
+          {
+            "seq": 4,
+            "name": "deliver",
+            "at": "2027-01-15T15:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {}
+          },
+          {
+            "seq": 5,
+            "name": "accept_delivery",
+            "at": "2027-01-19T09:30",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {}
+          }
+        ],
+        "now": "2027-01-19T09:30"
+      },
+      "expect": {
+        "first_response": {
+          "elapsed_min": 20,
+          "target_min": 240,
+          "status": "met"
+        },
+        "resolution": {
+          "status": "missed",
+          "elapsed_min": 600,
+          "over_by_min": 120
+        }
+      }
+    },
+    {
+      "id": "WE-12/waiting",
+      "note": "now Fri 16:30, waiting",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-13T09:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "accept",
+            "at": "2027-01-13T09:30",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "high"
+            }
+          },
+          {
+            "seq": 3,
+            "name": "start",
+            "at": "2027-01-13T10:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "assignee": {
+                "id": "u-staff",
+                "role": "staff",
+                "team": "campaign-ops"
+              }
+            }
+          },
+          {
+            "seq": 4,
+            "name": "ask_requester",
+            "at": "2027-01-15T16:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "question": "Can you confirm the final copy?"
+            }
+          }
+        ],
+        "now": "2027-01-15T16:30"
+      },
+      "expect": {
+        "first_response": {
+          "elapsed_min": 30,
+          "target_min": 240,
+          "status": "met"
+        },
+        "resolution": {
+          "elapsed_min": 1380,
+          "remaining_min": 60,
+          "status": "paused",
+          "due_at": null
+        }
+      }
+    },
+    {
+      "id": "WE-12/due",
+      "note": "after requester_reply",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-13T09:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "accept",
+            "at": "2027-01-13T09:30",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "high"
+            }
+          },
+          {
+            "seq": 3,
+            "name": "start",
+            "at": "2027-01-13T10:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "assignee": {
+                "id": "u-staff",
+                "role": "staff",
+                "team": "campaign-ops"
+              }
+            }
+          },
+          {
+            "seq": 4,
+            "name": "ask_requester",
+            "at": "2027-01-15T16:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "question": "Can you confirm the final copy?"
+            }
+          },
+          {
+            "seq": 5,
+            "name": "requester_reply",
+            "at": "2027-01-16T11:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {}
+          }
+        ],
+        "now": "2027-01-16T11:00"
+      },
+      "expect": {
+        "resolution": {
+          "due_at": "2027-01-19T10:00"
+        }
+      }
+    },
+    {
+      "id": "WE-12/10:00",
+      "note": "now Tue 10:00",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-13T09:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "accept",
+            "at": "2027-01-13T09:30",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "high"
+            }
+          },
+          {
+            "seq": 3,
+            "name": "start",
+            "at": "2027-01-13T10:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "assignee": {
+                "id": "u-staff",
+                "role": "staff",
+                "team": "campaign-ops"
+              }
+            }
+          },
+          {
+            "seq": 4,
+            "name": "ask_requester",
+            "at": "2027-01-15T16:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "question": "Can you confirm the final copy?"
+            }
+          },
+          {
+            "seq": 5,
+            "name": "requester_reply",
+            "at": "2027-01-16T11:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {}
+          }
+        ],
+        "now": "2027-01-19T10:00"
+      },
+      "expect": {
+        "resolution": {
+          "elapsed_min": 1440,
+          "status": "at_risk"
+        }
+      }
+    },
+    {
+      "id": "WE-12/10:01",
+      "note": "now Tue 10:01",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-13T09:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "accept",
+            "at": "2027-01-13T09:30",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "high"
+            }
+          },
+          {
+            "seq": 3,
+            "name": "start",
+            "at": "2027-01-13T10:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "assignee": {
+                "id": "u-staff",
+                "role": "staff",
+                "team": "campaign-ops"
+              }
+            }
+          },
+          {
+            "seq": 4,
+            "name": "ask_requester",
+            "at": "2027-01-15T16:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "question": "Can you confirm the final copy?"
+            }
+          },
+          {
+            "seq": 5,
+            "name": "requester_reply",
+            "at": "2027-01-16T11:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {}
+          }
+        ],
+        "now": "2027-01-19T10:01"
+      },
+      "expect": {
+        "resolution": {
+          "elapsed_min": 1441,
+          "status": "breached"
+        }
+      }
+    },
+    {
+      "id": "WE-12/deliver",
+      "note": "at deliver",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-13T09:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "accept",
+            "at": "2027-01-13T09:30",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "high"
+            }
+          },
+          {
+            "seq": 3,
+            "name": "start",
+            "at": "2027-01-13T10:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "assignee": {
+                "id": "u-staff",
+                "role": "staff",
+                "team": "campaign-ops"
+              }
+            }
+          },
+          {
+            "seq": 4,
+            "name": "ask_requester",
+            "at": "2027-01-15T16:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "question": "Can you confirm the final copy?"
+            }
+          },
+          {
+            "seq": 5,
+            "name": "requester_reply",
+            "at": "2027-01-16T11:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {}
+          },
+          {
+            "seq": 6,
+            "name": "deliver",
+            "at": "2027-01-20T12:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {}
+          }
+        ],
+        "now": "2027-01-20T12:00"
+      },
+      "expect": {
+        "resolution": {
+          "elapsed_min": 2040,
+          "over_by_min": 600
+        }
+      }
+    },
+    {
+      "id": "WE-13/09:00",
+      "note": "now Tue 09:00, just after set_priority",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-04T09:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "accept",
+            "at": "2027-01-04T10:30",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "normal"
+            }
+          },
+          {
+            "seq": 3,
+            "name": "start",
+            "at": "2027-01-04T11:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "assignee": {
+                "id": "u-staff",
+                "role": "staff",
+                "team": "campaign-ops"
+              }
+            }
+          },
+          {
+            "seq": 4,
+            "name": "set_priority",
+            "at": "2027-01-05T09:00",
+            "actor": {
+              "id": "u-mgr",
+              "role": "manager"
+            },
+            "payload": {
+              "priority": "urgent"
+            }
+          }
+        ],
+        "now": "2027-01-05T09:00"
+      },
+      "expect": {
+        "first_response": {
+          "elapsed_min": 90,
+          "target_min": 240,
+          "status": "met"
+        },
+        "resolution": {
+          "elapsed_min": 480,
+          "target_min": 480,
+          "remaining_min": 0,
+          "status": "at_risk",
+          "due_at": "2027-01-04T17:00"
+        }
+      }
+    },
+    {
+      "id": "WE-13/09:01",
+      "note": "now Tue 09:01",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-04T09:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "accept",
+            "at": "2027-01-04T10:30",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "normal"
+            }
+          },
+          {
+            "seq": 3,
+            "name": "start",
+            "at": "2027-01-04T11:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "assignee": {
+                "id": "u-staff",
+                "role": "staff",
+                "team": "campaign-ops"
+              }
+            }
+          },
+          {
+            "seq": 4,
+            "name": "set_priority",
+            "at": "2027-01-05T09:00",
+            "actor": {
+              "id": "u-mgr",
+              "role": "manager"
+            },
+            "payload": {
+              "priority": "urgent"
+            }
+          }
+        ],
+        "now": "2027-01-05T09:01"
+      },
+      "expect": {
+        "resolution": {
+          "elapsed_min": 481,
+          "over_by_min": 1,
+          "status": "breached"
+        }
+      }
+    },
+    {
+      "id": "WE-14/deliver-1",
+      "note": "at the first deliver",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-04T09:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "accept",
+            "at": "2027-01-04T09:30",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "normal"
+            }
+          },
+          {
+            "seq": 3,
+            "name": "start",
+            "at": "2027-01-04T10:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "assignee": {
+                "id": "u-staff",
+                "role": "staff",
+                "team": "campaign-ops"
+              }
+            }
+          },
+          {
+            "seq": 4,
+            "name": "deliver",
+            "at": "2027-01-06T17:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {}
+          }
+        ],
+        "now": "2027-01-06T17:00"
+      },
+      "expect": {
+        "resolution": {
+          "elapsed_min": 1440
+        }
+      }
+    },
+    {
+      "id": "WE-14/delivered",
+      "note": "now Thu 10:00, delivered",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-04T09:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "accept",
+            "at": "2027-01-04T09:30",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "normal"
+            }
+          },
+          {
+            "seq": 3,
+            "name": "start",
+            "at": "2027-01-04T10:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "assignee": {
+                "id": "u-staff",
+                "role": "staff",
+                "team": "campaign-ops"
+              }
+            }
+          },
+          {
+            "seq": 4,
+            "name": "deliver",
+            "at": "2027-01-06T17:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {}
+          }
+        ],
+        "now": "2027-01-07T10:00"
+      },
+      "expect": {
+        "resolution": {
+          "elapsed_min": 1440,
+          "remaining_min": 960,
+          "status": "paused"
+        }
+      }
+    },
+    {
+      "id": "WE-14/reopened",
+      "note": "now Fri 10:00, in progress again",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-04T09:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "accept",
+            "at": "2027-01-04T09:30",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "normal"
+            }
+          },
+          {
+            "seq": 3,
+            "name": "start",
+            "at": "2027-01-04T10:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "assignee": {
+                "id": "u-staff",
+                "role": "staff",
+                "team": "campaign-ops"
+              }
+            }
+          },
+          {
+            "seq": 4,
+            "name": "deliver",
+            "at": "2027-01-06T17:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {}
+          },
+          {
+            "seq": 5,
+            "name": "reopen",
+            "at": "2027-01-07T11:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "reason": "The footer link is wrong."
+            }
+          }
+        ],
+        "now": "2027-01-08T10:00"
+      },
+      "expect": {
+        "resolution": {
+          "elapsed_min": 1860,
+          "remaining_min": 540,
+          "status": "on_track"
+        }
+      }
+    },
+    {
+      "id": "WE-14/11:00",
+      "note": "now Fri 11:00, before the second deliver",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-04T09:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "accept",
+            "at": "2027-01-04T09:30",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "normal"
+            }
+          },
+          {
+            "seq": 3,
+            "name": "start",
+            "at": "2027-01-04T10:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "assignee": {
+                "id": "u-staff",
+                "role": "staff",
+                "team": "campaign-ops"
+              }
+            }
+          },
+          {
+            "seq": 4,
+            "name": "deliver",
+            "at": "2027-01-06T17:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {}
+          },
+          {
+            "seq": 5,
+            "name": "reopen",
+            "at": "2027-01-07T11:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "reason": "The footer link is wrong."
+            }
+          }
+        ],
+        "now": "2027-01-08T11:00"
+      },
+      "expect": {
+        "resolution": {
+          "elapsed_min": 1920,
+          "remaining_min": 480,
+          "status": "at_risk"
+        }
+      }
+    },
+    {
+      "id": "WE-14/closed",
+      "note": "after accept_delivery",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-04T09:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "accept",
+            "at": "2027-01-04T09:30",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "normal"
+            }
+          },
+          {
+            "seq": 3,
+            "name": "start",
+            "at": "2027-01-04T10:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "assignee": {
+                "id": "u-staff",
+                "role": "staff",
+                "team": "campaign-ops"
+              }
+            }
+          },
+          {
+            "seq": 4,
+            "name": "deliver",
+            "at": "2027-01-06T17:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {}
+          },
+          {
+            "seq": 5,
+            "name": "reopen",
+            "at": "2027-01-07T11:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "reason": "The footer link is wrong."
+            }
+          },
+          {
+            "seq": 6,
+            "name": "deliver",
+            "at": "2027-01-08T11:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {}
+          },
+          {
+            "seq": 7,
+            "name": "accept_delivery",
+            "at": "2027-01-11T09:15",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {}
+          }
+        ],
+        "now": "2027-01-11T09:15"
+      },
+      "expect": {
+        "resolution": {
+          "elapsed_min": 1920,
+          "status": "met"
+        }
+      }
+    },
+    {
+      "id": "WE-15a",
+      "note": "list_pull, cancelled by the requester",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-04T15:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "list_pull",
+              "values": {
+                "title": "January webinar attendees",
+                "needed_by": "2027-01-29",
+                "brief": "Everyone who attended a January webinar."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "cancel",
+            "at": "2027-01-05T10:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "reason": "No longer needed."
+            }
+          }
+        ],
+        "now": "2027-01-05T10:00"
+      },
+      "expect": {
+        "first_response": {
+          "elapsed_min": 180,
+          "status": "cancelled"
+        },
+        "resolution": {
+          "elapsed_min": 180,
+          "status": "cancelled",
+          "breached_before_stop": false
+        }
+      }
+    },
+    {
+      "id": "WE-15b",
+      "note": "declined",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-04T15:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "decline",
+            "at": "2027-01-05T16:00",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "reason": "Out of scope for the desk."
+            }
+          }
+        ],
+        "now": "2027-01-05T16:00"
+      },
+      "expect": {
+        "first_response": {
+          "elapsed_min": 540,
+          "status": "missed",
+          "over_by_min": 300
+        },
+        "resolution": {
+          "elapsed_min": 540,
+          "status": "cancelled",
+          "breached_before_stop": false
+        }
+      }
+    },
+    {
+      "id": "WE-16a",
+      "note": "event_support, never touched",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-04T09:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "event_support",
+              "values": {
+                "title": "Partner summit booth",
+                "event_date": "2027-03-10",
+                "region": "amer",
+                "brief": "Booth and signage for the partner summit."
+              }
+            }
+          }
+        ],
+        "now": "2027-01-04T09:00"
+      },
+      "expect": {
+        "resolution": {
+          "target_min": 3360,
+          "due_at": "2027-01-12T17:00"
+        }
+      }
+    },
+    {
+      "id": "WE-16b",
+      "note": "email_campaign, never touched",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-04T09:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          }
+        ],
+        "now": "2027-01-04T09:00"
+      },
+      "expect": {
+        "resolution": {
+          "target_min": 2400,
+          "due_at": "2027-01-08T17:00"
+        }
+      }
+    },
+    {
+      "id": "WE-17",
+      "note": "after start",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-21T15:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "accept",
+            "at": "2027-01-21T15:10",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "urgent"
+            }
+          },
+          {
+            "seq": 3,
+            "name": "start",
+            "at": "2027-01-21T15:30",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "assignee": {
+                "id": "u-staff",
+                "role": "staff",
+                "team": "campaign-ops"
+              }
+            }
+          }
+        ],
+        "now": "2027-01-21T15:30"
+      },
+      "expect": {
+        "resolution": {
+          "due_at": "2027-01-25T11:00"
+        }
+      }
+    },
+    {
+      "id": "WE-18",
+      "note": "the WE-18 log",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-04T10:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "deliver",
+            "at": "2027-01-04T11:00",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {}
+          },
+          {
+            "seq": 3,
+            "name": "accept",
+            "at": "2027-01-04T10:30",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "normal"
+            }
+          },
+          {
+            "seq": 4,
+            "name": "accept",
+            "at": "2027-01-04T10:45",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "normal"
+            }
+          },
+          {
+            "seq": 5,
+            "name": "accept",
+            "at": "2027-01-04T11:30",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "normal"
+            }
+          },
+          {
+            "seq": 6,
+            "name": "accept",
+            "at": "2027-01-04T11:45",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "size": "M",
+              "priority": "normal"
+            }
+          },
+          {
+            "seq": 7,
+            "name": "accept",
+            "at": "2027-01-04T12:00",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "normal"
+            }
+          },
+          {
+            "seq": 8,
+            "name": "cancel",
+            "at": "2027-01-04T12:30",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "reason": "No longer needed."
+            }
+          },
+          {
+            "seq": 9,
+            "name": "start",
+            "at": "2027-01-04T13:00",
+            "actor": {
+              "id": "u-lead",
+              "role": "lead",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "assignee": {
+                "id": "u-staff",
+                "role": "staff",
+                "team": "campaign-ops"
+              }
+            }
+          }
+        ],
+        "now": "2027-01-04T13:00"
+      },
+      "expect": {
+        "first_response": {
+          "elapsed_min": 120,
+          "status": "met"
+        },
+        "resolution": {
+          "elapsed_min": 150,
+          "status": "cancelled",
+          "breached_before_stop": false
+        }
+      }
+    },
+    {
+      "id": "AG-01/clock",
+      "note": "the WE-12 request before its deliver",
+      "fn": "clocks",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-13T09:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "accept",
+            "at": "2027-01-13T09:30",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "high"
+            }
+          },
+          {
+            "seq": 3,
+            "name": "start",
+            "at": "2027-01-13T10:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "assignee": {
+                "id": "u-staff",
+                "role": "staff",
+                "team": "campaign-ops"
+              }
+            }
+          },
+          {
+            "seq": 4,
+            "name": "ask_requester",
+            "at": "2027-01-15T16:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "question": "Can you confirm the final copy?"
+            }
+          },
+          {
+            "seq": 5,
+            "name": "requester_reply",
+            "at": "2027-01-16T11:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {}
+          }
+        ],
+        "now": "2027-01-20T12:00"
+      },
+      "expect": {
+        "resolution": {
+          "elapsed_min": 2040
+        }
+      }
+    }
+  ]
+}

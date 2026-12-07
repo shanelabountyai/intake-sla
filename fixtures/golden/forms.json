@@ -1,0 +1,83 @@
+{
+  "family": "forms",
+  "source": "docs/intake-sla/PRD.md section 5.2",
+  "cases": [
+    {
+      "id": "FV-01",
+      "fn": "validate",
+      "input": {
+        "form": "email_campaign",
+        "values": {
+          "title": "Spring launch email",
+          "audience_size": 0,
+          "region": "latam",
+          "brief": "Announce the spring range.",
+          "utm": "x"
+        }
+      },
+      "expect": {
+        "errors": [
+          {
+            "key": "audience_size",
+            "code": "OUT_OF_RANGE"
+          },
+          {
+            "key": "send_date",
+            "code": "REQUIRED"
+          },
+          {
+            "key": "region",
+            "code": "NOT_IN_ENUM"
+          },
+          {
+            "key": "utm",
+            "code": "UNKNOWN_FIELD"
+          }
+        ]
+      }
+    },
+    {
+      "id": "FV-02",
+      "fn": "validate",
+      "input": {
+        "form": "email_campaign",
+        "values": {
+          "title": "Spring launch email",
+          "audience_size": 120000,
+          "send_date": "2027-01-20",
+          "region": "amer",
+          "brief": "Announce the spring range."
+        }
+      },
+      "expect": {
+        "errors": []
+      }
+    },
+    {
+      "id": "FV-03",
+      "fn": "validate",
+      "input": {
+        "form": "email_campaign",
+        "values": {
+          "title": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "audience_size": 120000,
+          "send_date": "2027-02-30",
+          "region": "amer",
+          "brief": "Announce the spring range."
+        }
+      },
+      "expect": {
+        "errors": [
+          {
+            "key": "title",
+            "code": "TOO_LONG"
+          },
+          {
+            "key": "send_date",
+            "code": "BAD_FORMAT"
+          }
+        ]
+      }
+    }
+  ]
+}

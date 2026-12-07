@@ -1,0 +1,44 @@
+{
+  "family": "assist",
+  "source": "docs/intake-sla/PRD.md section 13",
+  "cases": [
+    {
+      "id": "AI-01",
+      "fn": "classify",
+      "input": {
+        "text": "Need an email blast to 120k customers about the spring sale"
+      },
+      "expect": {
+        "type": "email_campaign",
+        "matched": [
+          "email"
+        ]
+      }
+    },
+    {
+      "id": "AI-02",
+      "fn": "classify",
+      "input": {
+        "text": "Booth graphics and a landing page for the Lisbon event"
+      },
+      "expect": {
+        "type": "event_support",
+        "matched": [
+          "event",
+          "booth"
+        ]
+      }
+    },
+    {
+      "id": "AI-03",
+      "fn": "classify",
+      "input": {
+        "text": "Help"
+      },
+      "expect": {
+        "type": null,
+        "fallback": true
+      }
+    }
+  ]
+}

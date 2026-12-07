@@ -1,0 +1,145 @@
+{
+  "family": "routing",
+  "source": "docs/intake-sla/PRD.md section 6.1",
+  "cases": [
+    {
+      "id": "RT-01",
+      "fn": "route",
+      "input": {
+        "type": "event_support",
+        "values": {
+          "region": "emea"
+        }
+      },
+      "expect": {
+        "queue": "events-emea",
+        "matched_rule": "RR-01",
+        "suggested_size": null,
+        "evaluated": [
+          "RR-01"
+        ]
+      }
+    },
+    {
+      "id": "RT-02",
+      "fn": "route",
+      "input": {
+        "type": "event_support",
+        "values": {
+          "region": "amer"
+        }
+      },
+      "expect": {
+        "queue": "events",
+        "matched_rule": "RR-02",
+        "suggested_size": null,
+        "evaluated": [
+          "RR-01",
+          "RR-02"
+        ]
+      }
+    },
+    {
+      "id": "RT-03",
+      "fn": "route",
+      "input": {
+        "type": "email_campaign",
+        "values": {
+          "audience_size": 100000
+        }
+      },
+      "expect": {
+        "queue": "campaign-ops",
+        "matched_rule": "RR-03",
+        "suggested_size": "L",
+        "evaluated": [
+          "RR-01",
+          "RR-02",
+          "RR-03"
+        ]
+      }
+    },
+    {
+      "id": "RT-04",
+      "fn": "route",
+      "input": {
+        "type": "email_campaign",
+        "values": {
+          "audience_size": 99999
+        }
+      },
+      "expect": {
+        "queue": "campaign-ops",
+        "matched_rule": "RR-04",
+        "suggested_size": null,
+        "evaluated": [
+          "RR-01",
+          "RR-02",
+          "RR-03",
+          "RR-04"
+        ]
+      }
+    },
+    {
+      "id": "RT-05",
+      "fn": "route",
+      "input": {
+        "type": "creative_asset",
+        "values": {}
+      },
+      "expect": {
+        "queue": "creative",
+        "matched_rule": "RR-08",
+        "suggested_size": null,
+        "evaluated": [
+          "RR-01",
+          "RR-02",
+          "RR-03",
+          "RR-04",
+          "RR-05",
+          "RR-06",
+          "RR-07",
+          "RR-08"
+        ]
+      }
+    },
+    {
+      "id": "RT-06",
+      "fn": "route",
+      "input": {
+        "type": "webinar_promo",
+        "values": {},
+        "extra_forms": [
+          {
+            "id": "webinar_promo",
+            "label": "Webinar promotion",
+            "default_priority": "normal",
+            "fields": [
+              {
+                "key": "title",
+                "kind": "text",
+                "required": true,
+                "max_length": 120
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "queue": "intake-triage",
+        "matched_rule": null,
+        "suggested_size": null,
+        "evaluated": [
+          "RR-01",
+          "RR-02",
+          "RR-03",
+          "RR-04",
+          "RR-05",
+          "RR-06",
+          "RR-07",
+          "RR-08"
+        ]
+      }
+    }
+  ]
+}

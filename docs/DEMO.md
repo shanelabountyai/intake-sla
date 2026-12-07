@@ -34,7 +34,7 @@ The seed writes 11 requests (it prints the count), at least one in every state.
 "We need an email newsletter to our customer list." and press *Suggest a form*. Say: the suggestion is a keyword table
 standing in for a model, it is labelled as one, and it only drafts. Pick **Email campaign** and fill in: title
 `Autumn customer email`, audience size `120000`, any future send date, region `amer`, a one-line brief. Submit.
-Say: the page stores nothing but the event; state and both clocks are computed from the log each time it is read.
+Say: no state or clock is stored; both are computed from the event log each time the request is read.
 
 **2. `triager`: accept.** *Triage*, open `Autumn customer email`. Queue and size are already filled in from a routing
 rule (campaign-ops, L). Say: the rules are data, the rule that matched is named, and the triager decides. Press
@@ -71,7 +71,7 @@ the demo unless you reseed afterwards.
 | `relation "public.DeskProfile" does not exist` | Migrations not applied: `npm run db:setup` |
 | `larkfield already exists; nothing changed` | Expected on a second run; `npm run seed:desk -- --reset` |
 | *At risk* is empty, or `Product page rebuild` is under *Breaches* | The seed is old; reseed with `--reset` |
-| Clocks do not move | It is outside the illustrative calendar (Monday to Friday, 09:00 to 17:00 at UTC−6) |
+| Clocks do not move | It is outside the illustrative business hours, closed date or half day in `config/desk/calendar.json` |
 | An untracked `AGENTS.md` appears | `next dev` writes it; delete it or leave it uncommitted |
 
 ## What to concede before you are asked

@@ -5,7 +5,7 @@ import { listRequests, people } from '@/app/desk/store';
 import type { OrgCtx } from '@/core/authz/guards';
 import { dbSystem as db } from '@/core/db/system';
 import { capacity } from '@/lib/desk/capacity';
-import { STATES } from '@/lib/desk/lifecycle';
+import { STATES, TERMINAL } from '@/lib/desk/lifecycle';
 import { DESK_ORG, seedDesk } from '../../scripts/desk/seed';
 import { resetAuthTables } from '../helpers/auth';
 
@@ -41,8 +41,15 @@ describe('seed:desk', () => {
     const [{ items }, ps, { cfg }] = await Promise.all([listRequests(ctx, { now: today }), people(ctx), deskConfig(ctx)]);
     const views = items.map((i) => i.view!);
     expect(new Set(views.map((v) => v.replay.state))).toEqual(new Set(STATES));
-    const statuses = new Set(views.flatMap((v) => [v.clocks.first_response?.status, v.clocks.resolution?.status]));
-    for (const s of ['breached', 'at_risk', 'paused'] as const) expect(statuses, s).toContain(s);
+    // Open requests only, as the manager views list them, and the titles docs/DEMO.md points at.
+    const open = views.filter((v) => !TERMINAL.has(v.replay.state!));
+    const titled = (title: string) => {
+      const v = open.find((x) => (x.events[0]!.payload.values as { title: string }).title === title)!;
+      return [v.clocks.first_response?.status, v.clocks.resolution?.status];
+    };
+    expect(titled('Pipeline report for the board')).toContain('breached');
+    expect(titled('Product page rebuild')).toContain('at_risk');
+    expect(titled('Partner newsletter refresh')).toContain('paused');
     const web = capacity(cfg, {
       team: 'web',
       now: toDeskMinute(cfg.calendar, today),

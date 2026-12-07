@@ -24,7 +24,7 @@ Run locally on 2026-12-07, as printed:
 | `python3 -I -m unittest discover tools` | `Ran 4 tests`, `OK` |
 | `npm run test:desk` | `Tests 335 passed (335)` |
 | `npm test` | `Tests 774 passed \| 25 skipped (799)` |
-| `npm run typecheck`, `npm run lint` | exit 0; one warning, in a template file |
+| `npm run typecheck`, `npm run lint` | exit 0; one warning, an unused argument in `src/app/org-hooks.ts` |
 | `npm run test:e2e` | `20 passed` |
 
 ## Not verified

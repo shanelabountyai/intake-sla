@@ -1,0 +1,301 @@
+{
+  "family": "capacity",
+  "source": "docs/intake-sla/PRD.md section 9.2",
+  "cases": [
+    {
+      "id": "CP-01",
+      "fn": "capacity",
+      "input": {
+        "team": "creative",
+        "now": "2027-01-04T09:00",
+        "horizon_days": 7,
+        "members": [
+          {
+            "id": "m1",
+            "allocation_bps": 10000,
+            "time_off": []
+          },
+          {
+            "id": "m2",
+            "allocation_bps": 5000,
+            "time_off": []
+          },
+          {
+            "id": "m3",
+            "allocation_bps": 10000,
+            "time_off": [
+              [
+                "2027-01-05T00:00",
+                "2027-01-06T00:00"
+              ]
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "id": "r1",
+            "queue": "creative",
+            "state": "triaged",
+            "size": "M"
+          },
+          {
+            "id": "r2",
+            "queue": "creative",
+            "state": "triaged",
+            "size": "M"
+          },
+          {
+            "id": "r3",
+            "queue": "creative",
+            "state": "triaged",
+            "size": "M"
+          },
+          {
+            "id": "r4",
+            "queue": "creative",
+            "state": "triaged",
+            "size": "L"
+          },
+          {
+            "id": "r5",
+            "queue": "creative",
+            "state": "triaged",
+            "size": "L"
+          },
+          {
+            "id": "r6",
+            "queue": "creative",
+            "state": "triaged",
+            "size": "S"
+          }
+        ]
+      },
+      "expect": {
+        "available_min": 5520,
+        "committed_min": 4560,
+        "free_min": 960,
+        "utilisation_bps": 8260,
+        "band": "tight"
+      }
+    },
+    {
+      "id": "CP-02",
+      "fn": "capacity",
+      "input": {
+        "team": "creative",
+        "now": "2027-01-04T09:00",
+        "horizon_days": 7,
+        "members": [
+          {
+            "id": "m1",
+            "allocation_bps": 10000,
+            "time_off": []
+          },
+          {
+            "id": "m2",
+            "allocation_bps": 5000,
+            "time_off": []
+          },
+          {
+            "id": "m3",
+            "allocation_bps": 10000,
+            "time_off": [
+              [
+                "2027-01-05T00:00",
+                "2027-01-06T00:00"
+              ]
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "id": "r1",
+            "queue": "creative",
+            "state": "triaged",
+            "size": "M"
+          },
+          {
+            "id": "r2",
+            "queue": "creative",
+            "state": "triaged",
+            "size": "M"
+          },
+          {
+            "id": "r3",
+            "queue": "creative",
+            "state": "triaged",
+            "size": "M"
+          },
+          {
+            "id": "r4",
+            "queue": "creative",
+            "state": "triaged",
+            "size": "L"
+          },
+          {
+            "id": "r5",
+            "queue": "creative",
+            "state": "triaged",
+            "size": "L"
+          },
+          {
+            "id": "r6",
+            "queue": "creative",
+            "state": "triaged",
+            "size": "S"
+          },
+          {
+            "id": "r7",
+            "queue": "creative",
+            "state": "triaged",
+            "size": "XL"
+          }
+        ]
+      },
+      "expect": {
+        "committed_min": 6960,
+        "free_min": -1440,
+        "utilisation_bps": 12608,
+        "band": "over"
+      }
+    },
+    {
+      "id": "CP-03",
+      "fn": "capacity",
+      "input": {
+        "team": "creative",
+        "now": "2027-01-11T09:00",
+        "horizon_days": 14,
+        "members": [
+          {
+            "id": "m1",
+            "allocation_bps": 10000,
+            "time_off": []
+          },
+          {
+            "id": "m2",
+            "allocation_bps": 5000,
+            "time_off": []
+          },
+          {
+            "id": "m3",
+            "allocation_bps": 10000,
+            "time_off": [
+              [
+                "2027-01-12T00:00",
+                "2027-01-13T00:00"
+              ]
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "id": "r1",
+            "queue": "creative",
+            "state": "triaged",
+            "size": "M"
+          },
+          {
+            "id": "r2",
+            "queue": "creative",
+            "state": "triaged",
+            "size": "M"
+          },
+          {
+            "id": "r3",
+            "queue": "creative",
+            "state": "triaged",
+            "size": "M"
+          },
+          {
+            "id": "r4",
+            "queue": "creative",
+            "state": "triaged",
+            "size": "L"
+          },
+          {
+            "id": "r5",
+            "queue": "creative",
+            "state": "triaged",
+            "size": "L"
+          },
+          {
+            "id": "r6",
+            "queue": "creative",
+            "state": "triaged",
+            "size": "S"
+          },
+          {
+            "id": "r7",
+            "queue": "creative",
+            "state": "triaged",
+            "size": "XL"
+          }
+        ]
+      },
+      "expect": {
+        "available_min": 9720,
+        "committed_min": 6960,
+        "free_min": 2760,
+        "utilisation_bps": 7160,
+        "band": "ok"
+      }
+    },
+    {
+      "id": "CP-04",
+      "fn": "capacity",
+      "input": {
+        "team": "creative",
+        "now": "2027-01-04T09:00",
+        "horizon_days": 7,
+        "members": [
+          {
+            "id": "m1",
+            "allocation_bps": 10000,
+            "time_off": [
+              [
+                "2027-01-04T00:00",
+                "2027-01-11T00:00"
+              ]
+            ]
+          },
+          {
+            "id": "m2",
+            "allocation_bps": 5000,
+            "time_off": [
+              [
+                "2027-01-04T00:00",
+                "2027-01-11T00:00"
+              ]
+            ]
+          },
+          {
+            "id": "m3",
+            "allocation_bps": 10000,
+            "time_off": [
+              [
+                "2027-01-04T00:00",
+                "2027-01-11T00:00"
+              ]
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "id": "r1",
+            "queue": "creative",
+            "state": "triaged",
+            "size": "M"
+          }
+        ]
+      },
+      "expect": {
+        "available_min": 0,
+        "committed_min": 480,
+        "free_min": -480,
+        "utilisation_bps": null,
+        "band": "over"
+      }
+    }
+  ]
+}

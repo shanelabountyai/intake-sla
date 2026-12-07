@@ -1,0 +1,28 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "fixtures/golden/aging.json": "2a4be578df2b7f029200ec09dbd5f52658cf38f5b94849cf5671899631314e33",
+    "fixtures/golden/assist.json": "bca3948e7a2a4bd8ca484b70df01c9aae14ccb72f4b6a0eb6d131a107535ad55",
+    "fixtures/golden/calendar.json": "0aa28bf4a3ff473f8e798e343032a289ea0f63f70aa29262a7f4b21f828c105d",
+    "fixtures/golden/capacity.json": "6fb3d194ec5a0721f563b1a0c618cc0188072c227eac8a104532f3a95d59cfac",
+    "fixtures/golden/clocks.json": "86f7f5dc358986af6cd0c7c9311d5d8fb5ce4822cb3d37a3c4ef7bbd261b091c",
+    "fixtures/golden/forms.json": "54af4bf0b57b7114239695f3d7c35969e8ed624abbdec3b5dd1d51e1c2ca2593",
+    "fixtures/golden/lifecycle.json": "047172ab742efd41795fcc12d6d79f5f118260b9c43bde05db9ee918be2b61f8",
+    "fixtures/golden/routing.json": "09b2110b2b165d9db1d5278ea6a245377d754dce9b513f8c812aea14800968db",
+    "config/desk/aging.json": "c493dca2c1d3dc8e688fe9a184255209f89564fbd7ebf3d347c184d951fab976",
+    "config/desk/assist-keywords.json": "143153032b1c41ab9aafca5cddb6c2d4046d1fdd593d3c37042f769b7ffe22e9",
+    "config/desk/assist.json": "df97dd51d2b122274ec8806b424bc82d533df76a766bf07216a03b541f62f0d7",
+    "config/desk/calendar.json": "72d0dcaad3605ad4d1184fac0d79edfbfc13115842eb3946fb75cd3f7717d72a",
+    "config/desk/capacity.json": "85430f1d35a285204762afa7100b9f638c908a45f9b7fcad66c3ebbe4e1e0abc",
+    "config/desk/forms/creative_asset.json": "3ae348a7245c4ef0195d89be9b194da83b3b5bb1603eef6216689f2954e69d42",
+    "config/desk/forms/email_campaign.json": "d853140ce7b5d2b7d810bba05dd034bfc81a33ab2a92ad7a8e9a988791615ddd",
+    "config/desk/forms/event_support.json": "2d0ddb085050d0eb747bbbed126365e0202a3f40233c5629d3de4f9925457804",
+    "config/desk/forms/landing_page.json": "a42d23a02e4b7111fa391f6493beb8d2df8a29b2e4f09051a922e10a16c0167b",
+    "config/desk/forms/list_pull.json": "1f801764d6675b7a8e74dbeb2690ebed5ef2c99335bed258f73a5a193220cea6",
+    "config/desk/forms/report_request.json": "49383a5a77341890eaa62f5dbb332306357bd6ccb17fdc2fcf6f0adfe7525cbf",
+    "config/desk/queues.json": "88bd6ee883088633c1e4f49c78bae883142c40b46c7176871f8e6470a3e05c45",
+    "config/desk/routing-rules.json": "8799341ac88e689b5c77e95d0251fddfca21fec9a5f2e9e5dde0009e75712769",
+    "config/desk/sizes.json": "c7279aa57c46a5deec8752431a6b2b91290cfc1aa5de82e5cad092f475361aef",
+    "config/desk/sla-policy.json": "10d7c81fba012821fd74c3e13cf8122f9369e727d0a0cbd67fa52054fb869661"
+  }
+}

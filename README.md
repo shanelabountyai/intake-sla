@@ -6,7 +6,7 @@
 
 > **intake-sla is a learning and portfolio project. It is not deployed and nobody has used it.** Every person, company, request and address in it is invented. Every SLA target, size, capacity band and calendar in it is an illustrative value chosen for the examples, not a benchmark or a recommendation. The AI assist runs on a fake model: this repository makes no model call and holds no API key. Nothing is sent: no email, SMS or chat message leaves it. Built by Lab Intelligence as a build-log project.
 
-**Status (2026-12-07): specified, not built.** The PRD, the plans and the foundation clone are here; none of the desk exists yet. What it is and how it will be built: `docs/intake-sla/PRD.md`, `docs/intake-sla/IMPLEMENTATION_PLAN.md`, `docs/intake-sla/PHASE-1-PLAN.md` and `CLAUDE.md`. Everything below this line is the saas-foundation template's README.
+**Status (2026-12-07): Phase 1 of 4 built: the pure engines only.** Calendar arithmetic, form validation, routing, the lifecycle replay, both SLA clocks, capacity, aging and the fake assist exist as pure functions under `src/lib/desk/`, checked against 70 hand-derived golden cases and 2,000 generated cases from a Python oracle. There is no database table, page or route for the desk yet. Plans: `docs/intake-sla/IMPLEMENTATION_PLAN.md`, `docs/intake-sla/PHASE-2-PLAN.md`. Everything below this line is the saas-foundation template's README.
 
 ---
 

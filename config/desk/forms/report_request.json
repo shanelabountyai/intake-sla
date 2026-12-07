@@ -1,0 +1,10 @@
+{
+  "id": "report_request",
+  "label": "Report request",
+  "default_priority": "normal",
+  "fields": [
+    { "key": "title", "kind": "text", "required": true, "max_length": 120 },
+    { "key": "needed_by", "kind": "date", "required": true },
+    { "key": "brief", "kind": "long_text", "required": true, "max_length": 4000 }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "illustrative": "The horizon and the bands are illustrative (PRD section 9.1).",
+  "horizon_days": 14,
+  "bands": [
+    { "band": "ok", "max_bps": 8000 },
+    { "band": "tight", "max_bps": 10000 },
+    { "band": "over", "max_bps": null }
+  ]
+}

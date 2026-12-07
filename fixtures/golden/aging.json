@@ -1,0 +1,92 @@
+{
+  "family": "aging",
+  "source": "docs/intake-sla/PRD.md section 10",
+  "cases": [
+    {
+      "id": "AG-01",
+      "fn": "aging",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-13T09:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "accept",
+            "at": "2027-01-13T09:30",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "high"
+            }
+          },
+          {
+            "seq": 3,
+            "name": "start",
+            "at": "2027-01-13T10:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "assignee": {
+                "id": "u-staff",
+                "role": "staff",
+                "team": "campaign-ops"
+              }
+            }
+          },
+          {
+            "seq": 4,
+            "name": "ask_requester",
+            "at": "2027-01-15T16:00",
+            "actor": {
+              "id": "u-staff",
+              "role": "staff",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "question": "Can you confirm the final copy?"
+            }
+          },
+          {
+            "seq": 5,
+            "name": "requester_reply",
+            "at": "2027-01-16T11:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {}
+          }
+        ],
+        "now": "2027-01-20T12:00"
+      },
+      "expect": {
+        "age_min": 2100,
+        "bucket": "3 to 5 days"
+      }
+    }
+  ]
+}

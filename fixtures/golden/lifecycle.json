@@ -1,0 +1,192 @@
+{
+  "family": "lifecycle",
+  "source": "docs/intake-sla/PRD.md section 8.4, WE-18",
+  "cases": [
+    {
+      "id": "WE-18",
+      "fn": "replay",
+      "input": {
+        "events": [
+          {
+            "seq": 1,
+            "name": "submit",
+            "at": "2027-01-04T10:00",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "type": "email_campaign",
+              "values": {
+                "title": "Spring launch email",
+                "audience_size": 120000,
+                "send_date": "2027-01-20",
+                "region": "amer",
+                "brief": "Announce the spring range."
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "name": "deliver",
+            "at": "2027-01-04T11:00",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {}
+          },
+          {
+            "seq": 3,
+            "name": "accept",
+            "at": "2027-01-04T10:30",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "normal"
+            }
+          },
+          {
+            "seq": 4,
+            "name": "accept",
+            "at": "2027-01-04T10:45",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "normal"
+            }
+          },
+          {
+            "seq": 5,
+            "name": "accept",
+            "at": "2027-01-04T11:30",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "normal"
+            }
+          },
+          {
+            "seq": 6,
+            "name": "accept",
+            "at": "2027-01-04T11:45",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "size": "M",
+              "priority": "normal"
+            }
+          },
+          {
+            "seq": 7,
+            "name": "accept",
+            "at": "2027-01-04T12:00",
+            "actor": {
+              "id": "u-tri",
+              "role": "triager"
+            },
+            "payload": {
+              "queue": "campaign-ops",
+              "size": "M",
+              "priority": "normal"
+            }
+          },
+          {
+            "seq": 8,
+            "name": "cancel",
+            "at": "2027-01-04T12:30",
+            "actor": {
+              "id": "u-req",
+              "role": "requester"
+            },
+            "payload": {
+              "reason": "No longer needed."
+            }
+          },
+          {
+            "seq": 9,
+            "name": "start",
+            "at": "2027-01-04T13:00",
+            "actor": {
+              "id": "u-lead",
+              "role": "lead",
+              "team": "campaign-ops"
+            },
+            "payload": {
+              "assignee": {
+                "id": "u-staff",
+                "role": "staff",
+                "team": "campaign-ops"
+              }
+            }
+          }
+        ],
+        "now": "2027-01-04T13:00"
+      },
+      "expect": {
+        "results": [
+          {
+            "seq": 1,
+            "code": "OK",
+            "state_after": "submitted"
+          },
+          {
+            "seq": 2,
+            "code": "INVALID_TRANSITION",
+            "state_after": "submitted"
+          },
+          {
+            "seq": 3,
+            "code": "OUT_OF_ORDER",
+            "state_after": "submitted"
+          },
+          {
+            "seq": 4,
+            "code": "OUT_OF_ORDER",
+            "state_after": "submitted"
+          },
+          {
+            "seq": 5,
+            "code": "NOT_PERMITTED",
+            "state_after": "submitted"
+          },
+          {
+            "seq": 6,
+            "code": "MISSING_FIELD",
+            "state_after": "submitted"
+          },
+          {
+            "seq": 7,
+            "code": "OK",
+            "state_after": "triaged"
+          },
+          {
+            "seq": 8,
+            "code": "OK",
+            "state_after": "cancelled"
+          },
+          {
+            "seq": 9,
+            "code": "TERMINAL_STATE",
+            "state_after": "cancelled"
+          }
+        ],
+        "state": "cancelled"
+      }
+    }
+  ]
+}

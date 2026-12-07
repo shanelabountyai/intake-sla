@@ -1,0 +1,12 @@
+{
+  "id": "landing_page",
+  "label": "Landing page",
+  "default_priority": "normal",
+  "fields": [
+    { "key": "title", "kind": "text", "required": true, "max_length": 120 },
+    { "key": "launch_date", "kind": "date", "required": true },
+    { "key": "brief", "kind": "long_text", "required": true, "max_length": 4000 },
+    { "key": "reference_url", "kind": "url", "required": false },
+    { "key": "needs_form", "kind": "boolean", "required": true }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "illustrative": "Every target here is illustrative (PRD section 8.1).",
+  "at_risk_bps": 2000,
+  "rows": [
+    { "type": "*", "priority": "urgent", "first_response_min": 60, "resolution_min": 480 },
+    { "type": "*", "priority": "high", "first_response_min": 120, "resolution_min": 1440 },
+    { "type": "*", "priority": "normal", "first_response_min": 240, "resolution_min": 2400 },
+    { "type": "*", "priority": "low", "first_response_min": 480, "resolution_min": 4800 },
+    { "type": "event_support", "priority": "normal", "first_response_min": 240, "resolution_min": 3360 }
+  ]
+}

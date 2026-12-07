@@ -46,6 +46,17 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
+      # Phase 1: pure desk engines (no database). Added as steps; nothing above or below is removed or reordered.
+      - run: npm run desk:lint
+      - run: npm run fixtures:check
+      - run: npm run desk:eval
+      - run: npm run test:desk
+      - name: Python oracle — its own tests, and the committed cases and answers are exactly what it prints
+        run: |
+          python3 --version
+          python3 -I -m unittest discover tools
+          python3 -I tools/gen_cases.py --seed 20261207 --count 2000 | cmp - fixtures/generated/cases.json
+          python3 -I tools/oracle.py fixtures/generated/cases.json | cmp - fixtures/generated/expected.json
       - run: createdb intake_sla_test
       - run: npx prisma migrate deploy
       - name: RLS enforce leg — app role, system URL

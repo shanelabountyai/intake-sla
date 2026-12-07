@@ -1,0 +1,11 @@
+{
+  "illustrative": "The keyword table is illustrative (PRD section 13). Order matters: a tie goes to the type listed first.",
+  "types": [
+    { "type": "email_campaign", "keywords": ["email", "newsletter", "nurture"] },
+    { "type": "landing_page", "keywords": ["landing page", "microsite", "web page"] },
+    { "type": "event_support", "keywords": ["event", "booth", "webinar", "conference"] },
+    { "type": "list_pull", "keywords": ["list", "segment", "audience pull"] },
+    { "type": "creative_asset", "keywords": ["graphics", "banner", "video", "design"] },
+    { "type": "report_request", "keywords": ["report", "dashboard", "metrics"] }
+  ]
+}

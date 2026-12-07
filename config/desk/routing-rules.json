@@ -1,0 +1,14 @@
+{
+  "illustrative": "The rules are illustrative (PRD section 6).",
+  "default_queue": "intake-triage",
+  "rules": [
+    { "id": "RR-01", "when": [{ "left": "type", "op": "eq", "right": "event_support" }, { "left": "field.region", "op": "eq", "right": "emea" }], "queue": "events-emea" },
+    { "id": "RR-02", "when": [{ "left": "type", "op": "eq", "right": "event_support" }], "queue": "events" },
+    { "id": "RR-03", "when": [{ "left": "type", "op": "eq", "right": "email_campaign" }, { "left": "field.audience_size", "op": "gte", "right": 100000 }], "queue": "campaign-ops", "suggested_size": "L" },
+    { "id": "RR-04", "when": [{ "left": "type", "op": "eq", "right": "email_campaign" }], "queue": "campaign-ops" },
+    { "id": "RR-05", "when": [{ "left": "type", "op": "in", "right": ["list_pull", "report_request"] }], "queue": "data" },
+    { "id": "RR-06", "when": [{ "left": "type", "op": "eq", "right": "landing_page" }], "queue": "web" },
+    { "id": "RR-07", "when": [{ "left": "type", "op": "eq", "right": "creative_asset" }, { "left": "field.format", "op": "in", "right": ["video", "animation"] }], "queue": "creative", "suggested_size": "L" },
+    { "id": "RR-08", "when": [{ "left": "type", "op": "eq", "right": "creative_asset" }], "queue": "creative" }
+  ]
+}

@@ -1,5 +1,32 @@
 # NEXT
 
+## ▶ 2026-12-07 (local, Sonnet): Phase 3 built: 3.8 and 3.9 done on `phase-3`. Next: merge PR #4, then Phase 4. **Not deployed.**
+
+`e2e/desk-manage.spec.ts`: manager views compared with the engines on a fixture org (exit criterion 2); every desk
+page at 390 px and a small structural check, not axe (criterion 3, **D-047**); submit works and the assist's presence
+matches `AI_ENABLED` (criterion 4). The check found one table with no name on the request page; it is named now.
+`docs/intake-sla/PHASE-4-PLAN.md` written (criterion 5). Its decision 1 (the seed's "today") is at default (a).
+
+| Command | Exit | Printed |
+|---|---|---|
+| `npm run desk:eval` | 0 | `desk:eval: 70 cases, 70 match, 0 differ` |
+| `npm run desk:lint` / `fixtures:check` / `foundation:drift` | 0 | `0 problems` / `0 problems` / `clean against v1.7.0` |
+| `npm run test:desk` | 0 | `Tests 334 passed (334)` |
+| `npm test` | 0 | `Tests 770 passed \| 25 skipped (795)` |
+| `npm run typecheck` / `lint` / `build:test` | 0 | lint: the template's 1 warning |
+| `npm run test:e2e` (full) | 0 | `19 passed (36.9s)` |
+| `AI_ENABLED=0 npm run test:e2e -- e2e/desk-manage.spec.ts` | 0 | `4 passed` |
+
+**Not run:** `foundation:check-modules` (CI runs it).
+
+### You:
+
+- **You:** merge PR #4, or ask a fresh session to review and merge it (D-009: the run that wrote it does not merge it,
+  and an independent review has not been done).
+- **You (optional):** an axe dev dependency; PHASE-4-PLAN decision 1.
+
+---
+
 ## ▶ 2026-12-07 (local, Sonnet): step 3.7b built on `phase-3` (design brief implemented). Next: finish 3.8, then 3.9.
 
 `src/app/desk.css` (tokens, light and dark, element styles app-wide, `desk-` components), status pills and state

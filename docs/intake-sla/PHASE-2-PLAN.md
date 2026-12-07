@@ -1,6 +1,6 @@
 # intake-sla Phase 2 plan: schema and persistence
 
-Not started. Written at the Phase 1 gate (2026-12-07). Phase 2 begins in its own session after Shane has reviewed this
+**Built 2026-12-07** on branch `phase-2` (gate output in `NEXT.md`; judgment calls D-039 to D-042). Written at the Phase 1 gate (2026-12-07). Phase 2 begins in its own session after Shane has reviewed this
 plan, and in particular has answered decision 1 below, which `IMPLEMENTATION_PLAN.md` and D-023 say must be settled
 before Phase 2.
 

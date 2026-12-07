@@ -1,6 +1,67 @@
 # NEXT
 
-## ▶ 2026-12-07 (local, later): PR #2 merged; Phase 2 decision 1 settled (D-037). Branch `phase-2` from `main`. **Phase 2 not started.**
+## ▶ 2026-12-07 (local, Opus): Phase 2 built on branch `phase-2`, draft PR. **Not deployed.** Stopped at the Phase 2 gate.
+
+**The PR adds Prisma migrations, so Shane merges it (D-009).** Phase 3 starts after that, from `docs/intake-sla/PHASE-3-PLAN.md`.
+
+### What was built
+
+- **Local test database** (start condition 4): `npm run db:setup` created `intake_sla` and `intake_sla_test`, wrote
+  `.env.local` and `.env.test` (gitignored; pool capped `connection_limit=10`, app role `intake_sla_app_rw`).
+- **Schema** (`prisma/schema/intake.prisma`): `DeskProfile`, `TimeOff`, `DeskConfigVersion`, `Request`, `RequestEvent`;
+  each has `orgId`. No derived column. 3 back-relation lines in `core.prisma` ending `// app`.
+- **Migrations:** `20261207000000_intake_init` (tables, `CHECK` on the closed set of result codes, triggers refusing
+  UPDATE/DELETE on `RequestEvent` and `DeskConfigVersion` while the org exists) and `20261207000001_rls_policies_intake`
+  (`npm run rls:policies`, 23 tables).
+- **Store** (`src/app/desk/`): `edge.ts` (UTC ↔ desk time), `config-store.ts` (versioned documents, v1 seeded from
+  `config/desk/`, `writeConfig` with an audit row, pinned `configAt`), `store.ts` (`submit`, `append` with the request
+  row locked, `requestView`).
+- **Actions:** 17 in `src/app/o/[org]/desk/actions.ts` (submit + 16 events), each built by `orgAction` with
+  `ref('request')`, `start` with `ref('member')`.
+- **Export hooks and harness rows** for the 5 tables.
+- **Tests:** `tests/desk/edge.test.ts`, `tests/desk/structure.test.ts`, `tests/integration/desk-store.test.ts`.
+- **Decisions:** D-039 (pin the whole config set per request), D-040 (schema shape, refusals, trigger rule), D-041
+  (WE-18), D-042 (local tag, billing statements removed from the generated migration, no schema-diff check in CI).
+- `PHASE-3-PLAN.md` with 3 decisions for Shane (defaults in force).
+
+### Gate output (local, this Mac, as printed)
+
+| Command | Exit | Printed |
+|---|---|---|
+| `npm run desk:eval` | 0 | `desk:eval: 70 cases, 70 match, 0 differ` |
+| `npm run desk:lint` | 0 | `desk:lint: 12 files under src/lib/desk, 0 problems` |
+| `npm run fixtures:check` | 0 | `fixtures:check: 23 files, 0 problems` |
+| `npm run test:desk` | 0 | `Test Files 13 passed (13)`, `Tests 331 passed (331)` (Phase 1: 319; +12 edge and structure) |
+| `python3 -I -m unittest discover tools` | 0 | `Ran 4 tests` … `OK` |
+| `npm run typecheck` | 0 | (no output) |
+| `npm run lint` | 0 | `✖ 1 problem (0 errors, 1 warning)`: the template's unused `orgId` in `src/app/org-hooks.ts`, as before |
+| `npm run foundation:drift` | 0 | `foundation:drift: clean against v1.7.0 (modules removed: billing)` |
+| `npm test` (local Postgres 17) | 0 | `Test Files 57 passed (57)`, `Tests 765 passed \| 25 skipped (790)`. Baseline before Phase 2 on the same DB: 704 passed, 20 skipped |
+| invariants + store test, RLS enforce (app role) | 0 | `Test Files 26 passed (26)`, `Tests 266 passed \| 1 skipped (267)` |
+| `npm run build:test` | 0 | `✓ Compiled successfully` |
+
+In `tests/integration/desk-store.test.ts` (49 tests): 40 golden replay/clocks/aging cases cast through
+`submit()`/`append()` and read back through `requestView()` equal `desk:eval`'s output byte for byte once user ids
+are mapped back to fixture names, and each stored code equals the replayed code; WE-18 is refused by `append()` and,
+written directly, reads back equal (D-041). These are counts of agreement, not proof of correctness.
+
+**Not run locally:** `npm run test:e2e`, `foundation:check-modules`. CI runs them.
+
+### Next
+
+1. Shane reviews and merges the Phase 2 PR (it has migrations).
+2. **Phase 3** in a fresh session from `PHASE-3-PLAN.md`. Model: Sonnet is defensible for UI wiring; Opus if the
+   request page's "actions the viewer may send" logic is in scope (permissions).
+
+### You:
+
+- **You:** review the Phase 2 PR, mark it ready and merge it (migrations, so D-009 leaves it to you).
+- **You (optional):** answer PHASE-3-PLAN decisions 1 to 3; the defaults are in force.
+- **You (optional):** D-038's open question, `submit` vs `accept` version, is now D-039: everything pins at `submit`.
+
+---
+
+## 2026-12-07 (local, later): PR #2 merged; Phase 2 decision 1 settled (D-037). Branch `phase-2` from `main`. **Phase 2 not started.**
 
 - Shane chose: stopped-clock verdict **derives on read** (D-037); merge PR #2 now. Merged at `d736bf1` (merge commit `2192503`). Phase 2 decisions 2 to 4 stay at their defaults.
 - **Added after a side-agent review (D-038):** D-037 assumed that replay reads each request's saved config versions, but the plan did not say so. New PHASE-2-PLAN step 2.5a makes it a requirement: clocks use the calendar and policy version recorded at `submit`, with a test that a newer calendar leaves an old verdict unchanged.

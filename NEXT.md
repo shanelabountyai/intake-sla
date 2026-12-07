@@ -1,13 +1,14 @@
 # NEXT
 
-## ▶ 2026-12-07 (local, Sonnet): step 4.6 on `closeout-4.6`. Brief published, cost review recorded (D-053). **Open: LinkedIn drafts.** **Not deployed.**
+## ▶ 2026-12-07 (local, Sonnet): step 4.6 on `closeout-4.6`. Brief published, cost review recorded (D-053). LinkedIn drafts 197 and 198 queued. **Closeout done; PR #6 to merge.** **Not deployed.**
 
 URLs are in `docs/RELEASE_NOTES.md`. Gate re-run today on `main`: `desk:eval` 70 match, `desk:lint` and `fixtures:check`
 0 problems, `test:desk` exit 0, `npm test` 774 passed / 25 skipped. Not re-run: e2e (20 passed in CLOSEOUT.md).
 
 ### You:
 
-- **You:** pick which LinkedIn angles to draft into the Ledger.
+- **You:** merge PR #6 (docs only), or say "merge it".
+- **You:** read posts 197 and 198 in the Ledger before posting.
 - **You:** share the brief from its Share menu when you want others to open it.
 
 ---

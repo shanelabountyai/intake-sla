@@ -1,5 +1,11 @@
 # NEXT
 
+## ▶ 2026-12-07, chat with Shane: decisions answered
+
+Shane answered all 18 Decisions for Shane (PRD 12, Phase 1 plan 6) in chat. Recorded as D-029 to D-031. **One change from the defaults:** D-030 replaces D-023, so from Phase 2 a stopped clock's verdict is stored once as a fact. Phase 1 is unchanged and may start.
+
+You: nothing more to answer before Phase 1.
+
 ## ▶ 2026-12-07 (scheduled run, nobody watching): PRD, kickoff kit, Phase 0 clone and Phase 1 plan on branch `kickoff`. Draft PR #1, not merged. **Not deployed. Nothing of the desk is built.**
 
 Reading taken: the stored run prompt, as written. Judgment calls: D-001 to D-028 in `docs/intake-sla/DECISIONS.md`.

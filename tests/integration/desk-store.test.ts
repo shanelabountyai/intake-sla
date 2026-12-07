@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { currentVersions, writeConfig } from '@/app/desk/config-store';
 import { fromDeskTime } from '@/app/desk/edge';
-import { append, requestView, submit } from '@/app/desk/store';
+import { append, listRequests, requestView, submit } from '@/app/desk/store';
 import type { OrgCtx } from '@/core/authz/guards';
 import { dbSystem as db } from '@/core/db/system'; // fixtures run as the owner role (RLS enforce leg)
 import { Refused } from '@/core/errors';
@@ -229,5 +229,41 @@ describe('concurrent appends (PHASE-2-PLAN risk 1)', () => {
       append(ctx, requestId, { name: 'set_priority', payload: { priority: 'urgent' } }, now),
     ]);
     expect(both.map((b) => b.seq).sort()).toEqual([2, 3]);
+  });
+});
+
+describe('listRequests and the events a viewer may send (PHASE-3-PLAN 3.1, 3.3)', () => {
+  it('requesters list their own, the desk lists all; `may` is the engine table asked for this viewer', async () => {
+    const org = await makeOrg();
+    const ada = await person(org, 'ada', 'requester');
+    const bea = await person(org, 'bea', 'requester');
+    const tri = await person(org, 'tri', 'triager');
+    const first = await submit(await ctxFor(org, ada), EMAIL, { now: at('2027-01-04T10:00') });
+    const second = await submit(await ctxFor(org, bea), EMAIL, { now: at('2027-01-04T10:05') });
+    const now = { now: at('2027-01-04T11:00') };
+
+    const ids = async (u: string) => (await listRequests(await ctxFor(org, u), now)).items.map((i) => i.id);
+    expect(await ids(ada)).toEqual([first.requestId]);
+    expect(await ids(bea)).toEqual([second.requestId]);
+    expect(await ids(tri)).toEqual([first.requestId, second.requestId]);
+
+    const list = await listRequests(await ctxFor(org, tri), now);
+    expect(list.viewer.role).toBe('triager');
+    expect(list.items[0]!.view!.now).toBe('2027-01-04T11:00');
+    expect(list.items[0]!.view!.replay.state).toBe('submitted');
+
+    // From `submitted`, by PRD 4.2: the requester may only cancel; a triager may also request info, accept, decline, set priority.
+    expect((await requestView(await ctxFor(org, ada), first.requestId, now)).may).toEqual(['cancel']);
+    expect((await requestView(await ctxFor(org, tri), first.requestId, now)).may).toEqual(['request_info', 'accept', 'decline', 'cancel', 'set_priority']);
+    // Asking writes nothing.
+    expect(await db.requestEvent.count({ where: { requestId: first.requestId } })).toBe(1);
+  });
+
+  it('a request that cannot be replayed at this `now` is listed with the engine error, not a crash', async () => {
+    const org = await makeOrg();
+    const ada = await person(org, 'ada', 'requester');
+    const { requestId } = await submit(await ctxFor(org, ada), EMAIL, { now: at('2027-01-04T10:00') });
+    const list = await listRequests(await ctxFor(org, ada), { now: at('2027-01-04T09:00') });
+    expect(list.items).toEqual([{ id: requestId, view: null, error: 'NOW_BEFORE_EVENT' }]);
   });
 });

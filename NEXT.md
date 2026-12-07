@@ -1,5 +1,120 @@
 # NEXT
 
+## ▶ 2026-12-07 (local, Sonnet): Phase 3 reviewed and merged (PR #4, D-049). Next: **Phase 4**, `docs/intake-sla/PHASE-4-PLAN.md`, in a fresh session from `main`. **Not deployed.**
+
+Review fixes (D-048): the manager page no longer fails when a size an open request holds is removed from the current
+configuration; request tables gained a Team column. After them: `test:desk` 335 passed, `npm test` 771 passed /
+25 skipped, full e2e 19 passed. Still narrow: the e2e specs compare status, due time, request lists and capacity
+numbers, not each row's used or remaining minutes.
+
+### You:
+
+- **You:** nothing blocking. Optional: an axe dev dependency; PHASE-4-PLAN decision 1 (default (a)).
+
+---
+
+## ▶ 2026-12-07 (local, Sonnet): Phase 3.8 and 3.9, before the review.
+
+`e2e/desk-manage.spec.ts`: manager views compared with the engines on a fixture org (exit criterion 2); every desk
+page at 390 px and a small structural check, not axe (criterion 3, **D-047**); submit works and the assist's presence
+matches `AI_ENABLED` (criterion 4). The check found one table with no name on the request page; it is named now.
+`docs/intake-sla/PHASE-4-PLAN.md` written (criterion 5). Its decision 1 (the seed's "today") is at default (a).
+
+| Command | Exit | Printed |
+|---|---|---|
+| `npm run desk:eval` | 0 | `desk:eval: 70 cases, 70 match, 0 differ` |
+| `npm run desk:lint` / `fixtures:check` / `foundation:drift` | 0 | `0 problems` / `0 problems` / `clean against v1.7.0` |
+| `npm run test:desk` | 0 | `Tests 334 passed (334)` |
+| `npm test` | 0 | `Tests 770 passed \| 25 skipped (795)` |
+| `npm run typecheck` / `lint` / `build:test` | 0 | lint: the template's 1 warning |
+| `npm run test:e2e` (full) | 0 | `19 passed (36.9s)` |
+| `AI_ENABLED=0 npm run test:e2e -- e2e/desk-manage.spec.ts` | 0 | `4 passed` |
+
+**Not run:** `foundation:check-modules` (CI runs it).
+
+---
+
+## ▶ 2026-12-07 (local, Sonnet): step 3.7b built on `phase-3` (design brief implemented). Next: finish 3.8, then 3.9.
+
+`src/app/desk.css` (tokens, light and dark, element styles app-wide, `desk-` components), status pills and state
+chips, desk tabs with `aria-current`, request page in two columns, manager index with counts, no inline `style=` left in
+desk pages. No new dependency. Skipped: the optional capacity bar.
+
+| Command | Exit | Printed |
+|---|---|---|
+| `npm run desk:eval` | 0 | `desk:eval: 70 cases, 70 match, 0 differ` |
+| `npm run desk:lint` / `fixtures:check` / `foundation:drift` | 0 | `0 problems` / `0 problems` / `clean against v1.7.0` |
+| `npm run test:desk` | 0 | `Tests 334 passed (334)` |
+| `npm test` | 0 | `Tests 770 passed \| 25 skipped (795)` |
+| `npm run typecheck` / `lint` / `build:test` | 0 | lint: the template's 1 warning |
+| `e2e/desk-lifecycle.spec.ts` | 0 | `2 passed` |
+
+A throwaway spec (not committed) took 40 screenshots (10 desk screens, 390 and 1280 px, light and dark) and found no
+page wider than its viewport. Exit criterion 3 still needs that check committed, plus the accessibility scan. A
+contrast script over the token pairs printed a minimum of 5.36 (light) and 6.59 (dark). A manager session in e2e needs
+`User.totpEnrolledAt` and `Session.mfaAt` set (the template forces two-factor for owners).
+
+---
+
+## ▶ 2026-12-07 (local, Opus): Phase 3 in progress on branch `phase-3`, draft PR. Steps 3.1 to 3.7 built, 3.8 half done. **Not deployed.**
+
+Shane merged Phase 2 through this session (PR #3, merge `7e8acd0`, D-044) and chose Opus for Phase 3. PHASE-3-PLAN
+decisions 1 to 3 are at their defaults (a, a, a). A side agent flagged that a bad form entry became a dead request.
+Shane chose to check before writing (**D-045**): a UI submit with field errors writes nothing and keeps the typed values.
+
+### What was built
+
+- **3.1 store:** `listRequests` (requesters see their own, the desk sees all, one `now`, a request that cannot be
+  replayed listed with its engine code), `deskIdentity`, `people`. `RequestView` gains `now`, `may` (the engine's
+  `TABLE` asked with an empty payload: OK or MISSING_FIELD means the viewer may send it), the stored `code` and `cfg`.
+- **Actions:** typed submit (decision 2a, `src/app/desk/form-input.ts`), revalidation, a rejected code reported in the
+  form, `uploadConfig` (3a), `setDeskProfile`, `addTimeOff`, `removeTimeOff` (org.update, notFound across orgs; the
+  harness fixture gains a fixed `timeOff` id).
+- **Pages** under `src/app/o/[org]/desk/`: my requests, new (form picker, FakeModel suggestion and draft labelled as a
+  fake, client `SubmitForm`), request `r/[id]`, triage, team, manage (PRD 10), config, people. A Desk link in the org nav.
+  Every page prints `data-desk-now` (decision 1a).
+- **e2e:** `e2e/desk-lifecycle.spec.ts`: exit criterion 1 (submit, request info, provide info, accept with routing
+  prefill, start, deliver, accept delivery; clocks checked against `clocks()` at the printed desk time after each step)
+  and D-045 (nothing written, value kept).
+
+### Gate output (local, this Mac, as printed)
+
+| Command | Exit | Printed |
+|---|---|---|
+| `npm run desk:eval` | 0 | `desk:eval: 70 cases, 70 match, 0 differ` |
+| `npm run desk:lint` | 0 | `desk:lint: 12 files under src/lib/desk, 0 problems` |
+| `npm run fixtures:check` | 0 | `fixtures:check: 23 files, 0 problems` |
+| `npm run foundation:drift` | 0 | `foundation:drift: clean against v1.7.0 (modules removed: billing)` |
+| `npm run test:desk` | 0 | `Test Files 14 passed (14)`, `Tests 334 passed (334)` (+3 form-input) |
+| `npm run typecheck` | 0 | (no output) |
+| `npm run lint` | 0 | `✖ 1 problem (0 errors, 1 warning)`: the template's unused `orgId`, as before |
+| `npm test` | 0 | `Test Files 58 passed (58)`, `Tests 770 passed \| 25 skipped (795)` |
+| `npm run build:test` | 0 | `✓ Compiled successfully` |
+| `playwright test e2e/desk-lifecycle.spec.ts` | 0 | `2 passed (10.5s)` |
+
+**Not run:** the full e2e sweep (CI runs it), `foundation:check-modules`.
+
+### Next: 3.7b (implement the design brief), then finish 3.8, then 3.9 (fresh session)
+
+0. **3.7b first:** implement `docs/intake-sla/DESIGN-BRIEF.md` section 6 (Shane asked for the brief and its
+   implementation at the right point: after the pages exist, before the 390 px and accessibility checks, D-046).
+   Model: Sonnet fits CSS and markup; the brief's decisions 1 to 3 are at their defaults. Keep `e2e/desk-lifecycle.spec.ts`
+   green; send Shane screenshots at 390 px and 1280 px, light and dark.
+1. `e2e/desk-manage.spec.ts`: exit criterion 2. Seed a fixed fixture org with past-dated events (as
+   `tests/fixtures/app.ts` does) and compare the manager views with the engines at the printed `now`.
+2. Exit criterion 3: every desk page at 390 px with no horizontal page scroll; an accessibility scan. **No axe
+   dependency is installed.** Write a small check (labels, alt, headings, landmark, contrast not covered) and describe
+   it as what it is, or ask Shane before adding `@axe-core/playwright`.
+3. Exit criterion 4: run the app with `AI_ENABLED=0` (the new-request page says the assist is off).
+4. 3.9: `PHASE-4-PLAN.md`, DECISIONS, NEXT; mark the PR ready; merge if green (D-009: no migration in this PR).
+
+### You:
+
+- **You:** nothing blocking. Optional: say whether an axe dev dependency is acceptable for the accessibility scan.
+- **You (optional):** DESIGN-BRIEF decisions 1 to 3 (ledger look, dark mode, app-wide base styles); defaults are in force.
+
+---
+
 ## ▶ 2026-12-07 (local, Opus): Phase 2 built on branch `phase-2`, draft PR. **Not deployed.** Stopped at the Phase 2 gate.
 
 **The PR adds Prisma migrations, so Shane merges it (D-009).** Phase 3 starts after that, from `docs/intake-sla/PHASE-3-PLAN.md`.

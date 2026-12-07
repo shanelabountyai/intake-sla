@@ -84,3 +84,23 @@ export async function writeConfig(ctx: OrgCtx, kind: Kind, doc: unknown): Promis
     return { kind, from: cur[kind], to };
   });
 }
+
+/** The current configuration, compiled: what a new request is checked and routed against (submit form, routing hint). */
+export function deskConfig(ctx: OrgCtx): Promise<{ versions: Versions; cfg: DeskConfig }> {
+  return withOrg(ctx, async (tx) => {
+    const versions = await currentVersions(tx, ctx.orgId);
+    return { versions, cfg: await configAt(tx, ctx.orgId, versions) };
+  });
+}
+
+/** Every version of one kind, newest first, with its document: the configuration page's history (PRD 11). */
+export function configHistory(ctx: OrgCtx, kind: Kind) {
+  return withOrg(
+    ctx,
+    async (tx) => {
+      await currentVersions(tx, ctx.orgId); // seeds version 1 on a first read
+      return tx.deskConfigVersion.findMany({ where: { orgId: ctx.orgId, kind }, orderBy: { version: 'desc' }, select: { version: true, doc: true, createdAt: true, createdById: true } });
+    },
+    { atomic: false },
+  );
+}

@@ -7,7 +7,7 @@ import { MIN_PER_DAY, parseDeskTime } from './time';
 
 export interface Member { id: string; allocation_bps: number; time_off: readonly (readonly [string, string])[] }
 /** A request as the capacity view needs it. For an unsized request, `queue` is where routing would send it. */
-export interface CapacityRequest { id: string; queue: string; state: State; size: string | null }
+export interface CapacityRequest { id: string; queue: string; state: State; size: string | null; /** Effort under the request's own pinned sizes (D-048); without it, `cfg.sizes` is read. */ effort_min?: number }
 export interface CapacityInput { team: string; now: number; horizon_days?: number; members: readonly Member[]; requests: readonly CapacityRequest[] }
 export interface CapacityView {
   team: string;
@@ -58,7 +58,8 @@ export function capacity(cfg: DeskConfig, input: CapacityInput): CapacityView {
     if (cfg.queueTeam.get(r.queue) !== input.team) continue;
     if (UNSIZED.has(r.state)) unsized++;
     if (!COMMITTED.has(r.state)) continue;
-    const effort = r.size === null ? undefined : cfg.sizes.get(r.size);
+    const effort = r.size === null ? undefined : (r.effort_min ?? cfg.sizes.get(r.size));
+    if (effort !== undefined) assertInt(effort, 'effort_min');
     if (effort === undefined) throw new DeskError('CAPACITY_INVALID', `${r.id}: size ${String(r.size)}`);
     committed += effort;
   }

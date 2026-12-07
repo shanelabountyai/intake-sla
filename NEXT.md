@@ -1,6 +1,14 @@
 # NEXT
 
-## ▶ 2026-12-07 (local session with Shane): Phase 1 built on branch `phase-1`, draft PR #2. **Not deployed.** Stopped at the Phase 1 gate.
+## ▶ 2026-12-07 (local, later): PR #2 merged; Phase 2 decision 1 settled (D-037). Branch `phase-2` from `main`. **Phase 2 not started.**
+
+- Shane chose: stopped-clock verdict **derives on read** (D-037); merge PR #2 now. Merged at `d736bf1` (merge commit `2192503`). Phase 2 decisions 2 to 4 stay at their defaults.
+- **Next:** Phase 2 from `docs/intake-sla/PHASE-2-PLAN.md`, on branch `phase-2`, in a fresh session, on Opus. Start condition 4 is still open:
+- **You:** none. The next session sets up the local Postgres 17 + `.env.test` (conventions → *Local test database setup*, `?connection_limit=10&pool_timeout=20`) as Phase 2's first step.
+
+---
+
+## 2026-12-07 (local session with Shane): Phase 1 built on branch `phase-1`, draft PR #2. **Not deployed.** Stopped at the Phase 1 gate.
 
 Shane merged kickoff PR #1, accepted every default in force, and chose Opus for Phase 1 (D-029). Judgment calls made
 while building: D-030 to D-036.

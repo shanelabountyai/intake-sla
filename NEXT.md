@@ -1,5 +1,59 @@
 # NEXT
 
+## ▶ 2026-12-07 (local, Opus): Phase 3 in progress on branch `phase-3`, draft PR. Steps 3.1 to 3.7 built, 3.8 half done. **Not deployed.**
+
+Shane merged Phase 2 through this session (PR #3, merge `7e8acd0`, D-044) and chose Opus for Phase 3. PHASE-3-PLAN
+decisions 1 to 3 are at their defaults (a, a, a). A side agent flagged that a bad form entry became a dead request.
+Shane chose to check before writing (**D-045**): a UI submit with field errors writes nothing and keeps the typed values.
+
+### What was built
+
+- **3.1 store:** `listRequests` (requesters see their own, the desk sees all, one `now`, a request that cannot be
+  replayed listed with its engine code), `deskIdentity`, `people`. `RequestView` gains `now`, `may` (the engine's
+  `TABLE` asked with an empty payload: OK or MISSING_FIELD means the viewer may send it), the stored `code` and `cfg`.
+- **Actions:** typed submit (decision 2a, `src/app/desk/form-input.ts`), revalidation, a rejected code reported in the
+  form, `uploadConfig` (3a), `setDeskProfile`, `addTimeOff`, `removeTimeOff` (org.update, notFound across orgs; the
+  harness fixture gains a fixed `timeOff` id).
+- **Pages** under `src/app/o/[org]/desk/`: my requests, new (form picker, FakeModel suggestion and draft labelled as a
+  fake, client `SubmitForm`), request `r/[id]`, triage, team, manage (PRD 10), config, people. A Desk link in the org nav.
+  Every page prints `data-desk-now` (decision 1a).
+- **e2e:** `e2e/desk-lifecycle.spec.ts`: exit criterion 1 (submit, request info, provide info, accept with routing
+  prefill, start, deliver, accept delivery; clocks checked against `clocks()` at the printed desk time after each step)
+  and D-045 (nothing written, value kept).
+
+### Gate output (local, this Mac, as printed)
+
+| Command | Exit | Printed |
+|---|---|---|
+| `npm run desk:eval` | 0 | `desk:eval: 70 cases, 70 match, 0 differ` |
+| `npm run desk:lint` | 0 | `desk:lint: 12 files under src/lib/desk, 0 problems` |
+| `npm run fixtures:check` | 0 | `fixtures:check: 23 files, 0 problems` |
+| `npm run foundation:drift` | 0 | `foundation:drift: clean against v1.7.0 (modules removed: billing)` |
+| `npm run test:desk` | 0 | `Test Files 14 passed (14)`, `Tests 334 passed (334)` (+3 form-input) |
+| `npm run typecheck` | 0 | (no output) |
+| `npm run lint` | 0 | `✖ 1 problem (0 errors, 1 warning)`: the template's unused `orgId`, as before |
+| `npm test` | 0 | `Test Files 58 passed (58)`, `Tests 770 passed \| 25 skipped (795)` |
+| `npm run build:test` | 0 | `✓ Compiled successfully` |
+| `playwright test e2e/desk-lifecycle.spec.ts` | 0 | `2 passed (10.5s)` |
+
+**Not run:** the full e2e sweep (CI runs it), `foundation:check-modules`.
+
+### Next: finish 3.8, then 3.9 (fresh session, Opus)
+
+1. `e2e/desk-manage.spec.ts`: exit criterion 2. Seed a fixed fixture org with past-dated events (as
+   `tests/fixtures/app.ts` does) and compare the manager views with the engines at the printed `now`.
+2. Exit criterion 3: every desk page at 390 px with no horizontal page scroll; an accessibility scan. **No axe
+   dependency is installed.** Write a small check (labels, alt, headings, landmark, contrast not covered) and describe
+   it as what it is, or ask Shane before adding `@axe-core/playwright`.
+3. Exit criterion 4: run the app with `AI_ENABLED=0` (the new-request page says the assist is off).
+4. 3.9: `PHASE-4-PLAN.md`, DECISIONS, NEXT; mark the PR ready; merge if green (D-009: no migration in this PR).
+
+### You:
+
+- **You:** nothing blocking. Optional: say whether an axe dev dependency is acceptable for the accessibility scan.
+
+---
+
 ## ▶ 2026-12-07 (local, Opus): Phase 2 built on branch `phase-2`, draft PR. **Not deployed.** Stopped at the Phase 2 gate.
 
 **The PR adds Prisma migrations, so Shane merges it (D-009).** Phase 3 starts after that, from `docs/intake-sla/PHASE-3-PLAN.md`.

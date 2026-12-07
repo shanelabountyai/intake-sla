@@ -1,0 +1,82 @@
+// intake-sla's own tables (PHASE-2-PLAN 2.1). Clone-owned. Design rule 3: a request stores its events and dates of
+// fact only. No due-date, clock-status, elapsed, state or priority column; tests/desk/structure.test.ts scans for one.
+// Teams and queues are configuration (config/desk/queues.json), not tables (D-039).
+
+/// What a person does on the desk (PRD 12, D-014). One row per membership (Phase 2 decision 3). No row = requester.
+/// The template role is the floor: a profile asking for more than the role allows grants nothing (src/app/desk/store.ts).
+model DeskProfile {
+  orgId         String     @db.Uuid
+  userId        String     @db.Uuid
+  membership    Membership @relation(fields: [orgId, userId], references: [orgId, userId], onDelete: Cascade)
+  role          String // requester | staff | triager | lead | manager
+  team          String? // a team id from the queues document; staff and lead only
+  allocationBps Int        @default(10000) // share of the person's business minutes given to the desk (PRD 9)
+  createdAt     DateTime   @default(now()) @db.Timestamptz(6)
+  updatedAt     DateTime   @updatedAt @db.Timestamptz(6)
+  timeOff       TimeOff[]
+
+  @@id([orgId, userId])
+}
+
+/// A span a person is away, in desk time ("YYYY-MM-DDTHH:MM", half-open), for the capacity view (PRD 9).
+model TimeOff {
+  id      String      @id @default(uuid()) @db.Uuid
+  orgId   String      @db.Uuid
+  userId  String      @db.Uuid
+  profile DeskProfile @relation(fields: [orgId, userId], references: [orgId, userId], onDelete: Cascade)
+  fromAt  String
+  toAt    String
+
+  @@index([orgId, userId])
+}
+
+/// One version of one configuration document (PRD 11, Phase 2 decision 2). Never updated or deleted: a trigger refuses
+/// both while the org exists. `kind` is a key of ConfigDocs (src/lib/desk/config.ts); `forms` holds the array of forms.
+model DeskConfigVersion {
+  id          String   @id @default(uuid()) @db.Uuid
+  orgId       String   @db.Uuid
+  org         Org      @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  kind        String
+  version     Int
+  doc         Json
+  createdById String?  @db.Uuid // no FK, like ApiKey.createdById; null for the seeded version 1
+  createdAt   DateTime @default(now()) @db.Timestamptz(6)
+
+  @@unique([orgId, kind, version])
+}
+
+/// A request is its event log. `configVersions` ({ kind: version }) is the configuration it was submitted under, and
+/// every replay of it reads those versions (D-038, D-039); `acceptVersions` is what was current at its OK accept.
+model Request {
+  id             String         @id @default(uuid()) @db.Uuid
+  orgId          String         @db.Uuid
+  org            Org            @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  requesterId    String         @db.Uuid // no FK: the log outlives a removed member
+  submittedAt    DateTime       @db.Timestamptz(6) // a date of fact
+  configVersions Json
+  acceptVersions Json?
+  events         RequestEvent[]
+
+  @@index([orgId, requesterId])
+}
+
+/// Append-only (CLAUDE.md rule 4): a trigger refuses UPDATE and DELETE while the org exists. Only
+/// src/app/desk/store.ts inserts. The actor's desk identity is copied in, so a later profile change cannot alter replay.
+model RequestEvent {
+  id         String   @id @default(uuid()) @db.Uuid
+  orgId      String   @db.Uuid
+  requestId  String   @db.Uuid
+  request    Request  @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  seq        Int
+  name       String
+  at         String // desk time "YYYY-MM-DDTHH:MM"
+  actorId    String
+  actorRole  String
+  actorTeam  String?
+  payload    Json
+  code       String // one of RESULT_CODES (a CHECK constraint holds the closed set)
+  recordedAt DateTime @default(now()) @db.Timestamptz(6)
+
+  @@unique([requestId, seq])
+  @@index([orgId])
+}

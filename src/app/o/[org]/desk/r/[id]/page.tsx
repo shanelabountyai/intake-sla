@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import { Fragment } from 'react';
 import { requireOrg } from '@/core/authz/guards';
 import { ActionForm } from '@/core/ui/action-form';
 import { people, type RequestView, requestView } from '@/app/desk/store';
@@ -127,6 +128,23 @@ export default async function RequestPage({ params }: { params: Promise<{ org: s
 
       <div className="desk-columns">
         <div>
+          {form && (
+            <section aria-label="What was asked" className="desk-panel">
+              <h2>What was asked</h2>
+              <dl className="desk-facts">
+                {form.fields.map((f) => {
+                  const x = (submit?.payload.values as Record<string, unknown> | undefined)?.[f.key];
+                  return (
+                    <Fragment key={f.key}>
+                      <dt>{words(f.key)}</dt>
+                      <dd style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{x === undefined || x === null || x === '' ? '—' : typeof x === 'boolean' ? (x ? 'yes' : 'no') : f.kind === 'enum' ? words(String(x)) : String(x)}</dd>
+                    </Fragment>
+                  );
+                })}
+              </dl>
+            </section>
+          )}
+
           <h2>What you can do</h2>
           {v.may.length === 0 ? (
             <p>Nothing: no event is open to you on this request now.</p>

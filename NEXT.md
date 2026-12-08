@@ -1,5 +1,24 @@
 # NEXT
 
+## ▶ 2026-12-08 (local, Sonnet): reopened for five-lens items 1 to 5 (D-055, D-056). PR #9 (leftovers removed) and the stacked PR for items 2 to 5. **Not deployed.**
+
+The contrast figures further down (Phase 3 entry) came from a script that was not committed; no command in this
+repository prints them. Items 6 to 22 of the review (draft PR #7) are not planned.
+
+Local gate: typecheck clean, lint 0 errors / 1 warning, `foundation:drift` clean. `npm run test:e2e`, five full runs:
+`demo.spec.ts` and `security-pages.spec.ts` fail every time because the local test database has the demo owner's org
+named `acme`, not `Acme Studio` (CI starts clean). **Open:** in the first run only, the brief typed into the new-request
+form was not what got submitted (the assist's prefill was). Not seen in the four full runs or one single run after;
+cause unknown, `new/form.tsx` unchanged. The demo spec now checks the box's value before submit and the panel after.
+
+### You:
+
+- **You:** merge PR #9, then the PR stacked on it.
+- **You:** the thesis sentence at `docs/intake-sla/PRD.md:30` is stated as fact; reword it as your position if you want.
+- **You:** git history still holds `audit/`. Check whether any weakness it names is still open, and check other public clones.
+
+---
+
 ## ▶ 2026-12-07 (local, Sonnet): step 4.6 on `closeout-4.6`. Brief published, cost review recorded (D-053). LinkedIn drafts 197 and 198 queued. **Closeout done; PR #6 merged (D-054). No next item.** **Not deployed.**
 
 URLs are in `docs/RELEASE_NOTES.md`. Gate re-run today on `main`: `desk:eval` 70 match, `desk:lint` and `fixtures:check`

@@ -9,7 +9,8 @@ verbatim.
 
 Read first, in order: `NEXT.md` (session state; the top section is the latest run), `docs/intake-sla/DECISIONS.md`
 (authoritative; outranks the PRD), `docs/intake-sla/PRD.md` (what), `docs/intake-sla/IMPLEMENTATION_PLAN.md` (phases
-and gates), the current phase plan (`docs/intake-sla/PHASE-1-PLAN.md`).
+and gates), `docs/intake-sla/CLOSEOUT.md` (all phases are built;
+there is no current phase plan).
 
 ## Honesty rules
 
@@ -113,7 +114,7 @@ history with the template (D-003): upgrades are hand ports, and the template tag
 
 From the template (work now): `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`,
 `npm run foundation:drift`, `npm run foundation:check-modules`, `npm run test:e2e`. Local setup on a laptop:
-`npm ci`, `npm run db:setup`, `npm run seed:demo`, `npm run dev`, then `http://localhost:9100/demo`.
+`npm ci`, `npm run db:setup`, `npm run seed:desk`, `npm run dev`, then `http://localhost:9100/demo`.
 
 Created in Phase 1:
 

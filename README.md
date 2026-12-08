@@ -46,4 +46,4 @@ The click-through is [docs/DEMO.md](docs/DEMO.md). What was built, how it was ch
 
 `src/lib/desk/` engines · `config/desk/` illustrative rule data · `src/app/desk/` store · `src/app/o/[org]/desk/` pages · `fixtures/`, `tests/`, `e2e/` checks · `docs/intake-sla/` PRD, decisions and plans.
 
-Built on a tree copy of saas-foundation v1.7.0 (Next.js 16, Prisma 7, PostgreSQL 17), which supplies sign-in, orgs and roles, the audit log and the security invariants.
+Built on a tree copy of saas-foundation v1.7.0 (Next.js 16, Prisma 7, PostgreSQL 17), which supplies sign-in, orgs and roles, the audit log and the security invariants. The template's own documents are in [docs/template/](docs/template/); the files such as `vercel.json` and `UPGRADING.md` that came with it do not mean intake-sla is deployed.

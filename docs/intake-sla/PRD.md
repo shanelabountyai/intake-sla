@@ -659,6 +659,11 @@ In AI-02, "Lisbon" does not match the keyword "list": matching is on whole words
 
 ## 15. Not verified
 
+*Note, 2026-12-08: this section was written before any code. The engines and the UI have since been built;
+[CLOSEOUT.md](CLOSEOUT.md) says what was and was not checked. Configuration is now pinned at submit (D-043), so a later
+configuration change does not alter a request's history, and port 9100 is in the owner's port table. The original text
+follows.*
+
 - **Nothing in this document has been run as product code.** The engines do not exist yet.
 - The worked examples were derived by hand, as shown. Their arithmetic was then cross-checked with a throwaway
   minute-by-minute script that was not committed, and recomputed by a reviewing agent that saw only this document

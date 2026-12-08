@@ -1,6 +1,8 @@
 # intake-sla Phase 4 plan: demo seed, e2e and closeout
 
-Not started. Written at the Phase 3 gate (2026-12-07). Phase 4 begins in its own session after the Phase 3 pull request
+**Built** (note added 2026-12-08; results in `NEXT.md` and `CLOSEOUT.md`). The text below is the plan as written.
+
+Written at the Phase 3 gate (2026-12-07). Phase 4 begins in its own session after the Phase 3 pull request
 is merged. Branch `phase-4` from `main`; one draft pull request. No migration and no dependency is planned.
 
 ## Start conditions

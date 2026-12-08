@@ -1,6 +1,8 @@
 # intake-sla Phase 3 plan: UI
 
-Not started. Written at the Phase 2 gate (2026-12-07). Phase 3 begins in its own session after Shane has merged the
+**Built** (note added 2026-12-08; results in `NEXT.md` and `CLOSEOUT.md`). The text below is the plan as written.
+
+Written at the Phase 2 gate (2026-12-07). Phase 3 begins in its own session after Shane has merged the
 Phase 2 pull request, which adds migrations and so is his to merge (D-009).
 
 Branch `phase-3` from `main`; one draft pull request. No migration is planned, so under D-009 it may be merged when

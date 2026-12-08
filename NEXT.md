@@ -1,5 +1,17 @@
 # NEXT
 
+## ▶ 2026-12-07 (local, Sonnet): step 4.6 on `closeout-4.6`. Brief published, cost review recorded (D-053). LinkedIn drafts 197 and 198 queued. **Closeout done; PR #6 merged (D-054). No next item.** **Not deployed.**
+
+URLs are in `docs/RELEASE_NOTES.md`. Gate re-run today on `main`: `desk:eval` 70 match, `desk:lint` and `fixtures:check`
+0 problems, `test:desk` exit 0, `npm test` 774 passed / 25 skipped. Not re-run: e2e (20 passed in CLOSEOUT.md).
+
+### You:
+
+- **You:** read posts 197 and 198 in the Ledger before posting.
+- **You:** share the brief from its Share menu when you want others to open it.
+
+---
+
 ## ▶ 2026-12-07 (local, Sonnet): Phase 4 steps 4.1 to 4.5 built on `phase-4`, reviewed and merged (PR #5, D-052). Next: **step 4.6**. **Not deployed.**
 
 Built: `npm run seed:desk` (org `larkfield`, `--today`, `--reset`), `tests/integration/desk-seed.test.ts`,

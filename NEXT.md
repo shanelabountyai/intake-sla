@@ -16,7 +16,7 @@ eight decisions are in the PR #7 body.
 
 - **You:** decide on the five-lens review's decision 1 (`audit/` and `CLONES.md`, and whether history matters) before pointing anyone at the repository.
 - **You:** decide whether to reopen the project for must-fix item 2, or record it as a known limit.
-- **You:** merge or close this closure PR; a run does not merge it.
+- Merged on Shane's word (D-056).
 
 ---
 

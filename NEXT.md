@@ -1,5 +1,31 @@
 # NEXT
 
+## ▶ 2026-12-08 (local, Sonnet): PRs #9 and #11 reviewed (no must-fix) and merged on Shane's choice (D-060). **No next item.** **Not deployed.**
+
+Replaces the "merge PR #9, then PR #11" step below. The other two steps and the open items there still stand.
+
+---
+
+## ▶ 2026-12-08 (local, Sonnet): reopened for five-lens items 1 to 5 (D-057 to D-059). PR #9 (`spikes/` removed; PR #10 had removed the rest) and PR #11 for items 2 to 5. **Not deployed.**
+
+The contrast figures further down (Phase 3 entry) came from a script that was not committed; no command in this
+repository prints them. Items 6 to 22 of the review (draft PR #7) are not planned.
+
+Local gate: typecheck clean, lint 0 errors / 1 warning, `foundation:drift` clean. `npm run test:e2e`, five full runs:
+`demo.spec.ts` and `security-pages.spec.ts` fail every time because the local test database has the demo owner's org
+named `acme`, not `Acme Studio` (CI starts clean). **Open:** in the first run only, the brief typed into the new-request
+form was not what got submitted (the assist's prefill was). Not seen in the four full runs or one single run after;
+cause unknown, `new/form.tsx` unchanged. The demo spec now checks the box's value before submit and the panel after.
+
+### You:
+
+- **You:** merge PR #9, then PR #11.
+- **You:** the thesis sentence at `docs/intake-sla/PRD.md:30` is stated as fact; reword it as your position if you want.
+- **You:** git history still holds `audit/`, `CLONES.md` and `docs/audits/`. Check whether any weakness it names is still open, and check other public clones.
+
+---
+
+
 ## ▶ 2026-12-08 (cloud, scheduled, unattended): closure check on `closure/2026-12-07`. Nothing missing; nothing built. **Not deployed.**
 
 A portfolio piece on synthetic data, not live. Start check passed: Phase 4 (PR #5) and closeout 4.6 (PR #6) are merged

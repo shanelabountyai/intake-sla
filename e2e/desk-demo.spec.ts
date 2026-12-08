@@ -34,6 +34,7 @@ test('the demo script works on the seeded desk', async ({ page }) => {
   await page.getByLabel('send date (required)').fill('2027-03-01');
   await page.getByLabel('region (required)').selectOption('amer');
   await page.getByLabel('brief (required)').fill('Invented: announce the autumn range.');
+  await expect(page.getByLabel('brief (required)')).toHaveValue('Invented: announce the autumn range.');
   await page.getByRole('button', { name: 'Submit request' }).click();
   await expect(state(page)).toHaveAttribute('data-state', 'submitted');
 
@@ -41,6 +42,7 @@ test('the demo script works on the seeded desk', async ({ page }) => {
   await signIn(page, 'triager');
   await tab(page, 'Triage');
   await page.getByRole('link', { name: TITLE }).click();
+  await expect(page.getByRole('region', { name: 'What was asked' })).toContainText('Invented: announce the autumn range.');
   await expect(page.getByRole('region', { name: 'accept' }).getByLabel('Queue')).toHaveValue('campaign-ops');
   await expect(page.getByRole('region', { name: 'accept' }).getByLabel('Size')).toHaveValue('L');
   await press(page, 'accept');

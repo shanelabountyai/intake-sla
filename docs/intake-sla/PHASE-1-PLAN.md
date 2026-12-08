@@ -1,6 +1,8 @@
 # intake-sla Phase 1 plan: pure engines and fixtures
 
-Not started. This plan was written at the Phase 0 gate; Phase 1 begins in its own session after Shane has reviewed
+**Built** (note added 2026-12-08; results in `NEXT.md` and `CLOSEOUT.md`). The text below is the plan as written.
+
+This plan was written at the Phase 0 gate; Phase 1 begins in its own session after Shane has reviewed
 the PRD and this plan (or left the defaults standing).
 
 Branch `phase-1` from `main` once the kickoff pull request is merged; one draft pull request. Nothing in this phase

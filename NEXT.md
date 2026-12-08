@@ -1,5 +1,26 @@
 # NEXT
 
+## ▶ 2026-12-08 (cloud, scheduled, unattended): closure check on `closure/2026-12-07`. Nothing missing; nothing built. **Not deployed.**
+
+A portfolio piece on synthetic data, not live. Start check passed: Phase 4 (PR #5) and closeout 4.6 (PR #6) are merged
+to `main` (`de7a742`); no branch had a commit in the 90 minutes before 14:25 UTC. The five closeout items were all
+present, so this run only recorded the check: `docs/RELEASE_NOTES.md` (new top section) and **D-055**. Live
+verification does not apply (not deployed): `gh api .../deployments` printed `0`. CI on `main` `de7a742`:
+`ci (off)` success, `modules-removed` success. No `npm` gate was run: the change is three Markdown files.
+
+**Open before showing this** (five-lens review, draft PR #7, not edited by this run): (1) remove `audit/` and
+`CLONES.md` from the public tree; (2) show the requester's submitted fields on the request page. The review's
+eight decisions are in the PR #7 body.
+
+### You:
+
+- **You:** decide on the five-lens review's decision 1 (`audit/` and `CLONES.md`, and whether history matters) before pointing anyone at the repository.
+- **You:** decide whether to reopen the project for must-fix item 2, or record it as a known limit.
+- **You:** merge or close this closure PR; a run does not merge it.
+
+---
+
+
 ## ▶ 2026-12-07 (local, Sonnet): step 4.6 on `closeout-4.6`. Brief published, cost review recorded (D-053). LinkedIn drafts 197 and 198 queued. **Closeout done; PR #6 merged (D-054). No next item.** **Not deployed.**
 
 URLs are in `docs/RELEASE_NOTES.md`. Gate re-run today on `main`: `desk:eval` 70 match, `desk:lint` and `fixtures:check`

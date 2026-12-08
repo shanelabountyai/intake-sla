@@ -1,6 +1,6 @@
 # NEXT
 
-## ▶ 2026-12-08 (local, Sonnet): reopened for five-lens items 1 to 5 (D-055, D-056). PR #9 (`spikes/` removed; PR #10 had removed the rest) and PR #11 for items 2 to 5. **Not deployed.**
+## ▶ 2026-12-08 (local, Sonnet): reopened for five-lens items 1 to 5 (D-057 to D-059). PR #9 (`spikes/` removed; PR #10 had removed the rest) and PR #11 for items 2 to 5. **Not deployed.**
 
 The contrast figures further down (Phase 3 entry) came from a script that was not committed; no command in this
 repository prints them. Items 6 to 22 of the review (draft PR #7) are not planned.

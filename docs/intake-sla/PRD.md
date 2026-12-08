@@ -27,7 +27,8 @@ Repo `shanelabountyai/intake-sla` (public). Port **9100**. Base: saas-foundation
 - **Why someone comes back in week three.** The requester comes back because the status and the due time are on the
   page and they do not have to ask. The manager comes back because the at-risk list says what will breach before it
   does, and the capacity view says which team cannot take the next request.
-- **The thesis it serves.** Ops projects fail on people and process, not technology. The interesting parts here are the
+- **The thesis it serves.** Shane's working thesis: ops projects fail on people and process more often than on
+  technology. The interesting parts here are the
   rules a team has to agree on (what pauses a clock, when a request counts as answered, what "late" means on the due
   minute), written down as data and worked examples before any code.
 

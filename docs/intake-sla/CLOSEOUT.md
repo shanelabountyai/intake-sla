@@ -37,3 +37,19 @@ Run locally on 2026-12-07, as printed:
 - The e2e specs compare status, due time, request lists and capacity numbers, not each row's used or remaining minutes.
 - Whether the illustrative targets, sizes, bands and calendar resemble any real team's. The calendar has a fixed UTC offset.
 - PRD section 15 lists the limits of the rules themselves.
+
+## Known limits recorded after the five-lens review (2026-12-08, D-061)
+
+Review items 6 to 22 (draft PR #7, `docs/reviews/FIVE-LENS-2026-12-07.md`) are not planned, except item 10 (D-062).
+These are recorded as limits rather than fixed:
+
+- **No way to make the first desk manager in a fresh org (item 8).** People and Configuration need a desk manager
+  profile, and only `npm run seed:desk` creates one. In an org made through `/onboarding`, the owner gets a 404 on
+  both pages. The demo org is unaffected.
+- **The RLS enforce leg is opt-in and was off through the build (item 6).** CI runs a second leg with the app role and
+  `RLS_MODE=enforce` only while the repository variable `RLS_ENFORCE` is `1`. The 25 skipped tests in `npm test` are
+  the invariant suites that need that leg (`tests/invariants/inv-29-33-rls.test.ts`). Shane is turning it on
+  (D-061); the first result will be recorded in `NEXT.md`.
+- **Answers carry no text (item 9).** `provide_info`, `requester_reply` and `deliver` have no payload (PRD 4.2), so the
+  requester's answer and the delivery itself travel outside the desk.
+- Items 11 to 22 are listed with evidence in the review file.

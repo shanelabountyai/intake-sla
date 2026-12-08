@@ -1,5 +1,11 @@
 # NEXT
 
+## ▶ 2026-12-08 (local, Sonnet): PRs #9 and #11 reviewed (no must-fix) and merged on Shane's choice (D-060). **No next item.** **Not deployed.**
+
+Replaces the "merge PR #9, then PR #11" step below. The other two steps and the open items there still stand.
+
+---
+
 ## ▶ 2026-12-08 (local, Sonnet): reopened for five-lens items 1 to 5 (D-057 to D-059). PR #9 (`spikes/` removed; PR #10 had removed the rest) and PR #11 for items 2 to 5. **Not deployed.**
 
 The contrast figures further down (Phase 3 entry) came from a script that was not committed; no command in this

@@ -1,5 +1,43 @@
 # NEXT
 
+## ▶ 2026-12-08 (local, Sonnet): PR #12 merged on Shane's choice (D-064). **No next item.** **Not deployed.**
+
+CI on `4724094`: `npm test` 782 passed / 25 skipped, e2e 20 passed. One green e2e run does not show D-063 fixed the
+cause; the replaced brief was seen once. Nothing was run on the laptop. `gh variable list` printed nothing, so
+`RLS_ENFORCE` is not set. The "You:" steps below still stand.
+
+---
+
+## ▶ 2026-12-08 (cloud, Opus, Shane in chat): "go with your recos" (D-061). Branch `reco-2026-12-08`, one draft PR. PR #7 merged as the review record. **Not deployed.**
+
+Replaces the three "You:" steps of the two 2026-12-08 sections below: the thesis is reworded, and the history and
+audit question is now one "You:" step here.
+
+- **Built:** `desk:lint` now fails on float literals, on `Math.*` other than `max`/`min`/`abs`, and on `**` (D-062,
+  five-lens item 10), with `tests/desk/lint.test.ts` (8 cases). The new-request form stays disabled until it has
+  hydrated (D-063): the likely cause of the one run in which the typed brief was not what got submitted. **Not
+  reproduced**; CI's e2e run on the PR is the first test of the change.
+- **Recorded:** known limits for review items 6, 8 and 9 in `CLOSEOUT.md`; the thesis at `PRD.md:30` reads as Shane's
+  working thesis.
+- **Gate here, as printed:** `desk:lint` `12 files under src/lib/desk, 0 problems`; `desk:eval` `70 cases, 70 match,
+  0 differ`; `fixtures:check` `23 files, 0 problems`; `vitest run tests/desk` `Tests 343 passed (343)`;
+  `foundation:drift` `clean against v1.7.0 (modules removed: billing)` (local tag, D-012); `eslint` on the three
+  changed code files exit 0. **Not run here:** `npm test`, typecheck, build, e2e (no Prisma engine in this session).
+  CI is the gate.
+
+### You:
+
+- **You:** set the repository variable `RLS_ENFORCE` to `1` (Settings → Secrets and variables → Actions → Variables).
+  The next CI run then has an `enforce` leg; if it fails, that is new information about Phase 2 to 4 code, not a
+  regression from this branch.
+- **You:** check whether the weaknesses the removed `audit/` notes describe in your other projects are still open
+  (history at `6982b0d` keeps them readable). Rewriting history was not chosen.
+- **You:** from earlier, if not done: port 9100 in the port table in `~/.claude/CLAUDE.md`; the intake-sla row in
+  saas-foundation's `CLONES.md`; recreate your local test database (its demo org is named `acme`); read LinkedIn posts
+  197 and 198 before posting.
+
+---
+
 ## ▶ 2026-12-08 (local, Sonnet): PRs #9 and #11 reviewed (no must-fix) and merged on Shane's choice (D-060). **No next item.** **Not deployed.**
 
 Replaces the "merge PR #9, then PR #11" step below. The other two steps and the open items there still stand.

@@ -7,6 +7,8 @@ import ts from 'typescript';
 const DIR = process.argv[2] ?? 'src/lib/desk';
 const IDENTIFIERS = new Set(['Date', 'parseFloat', 'toFixed', 'fetch', 'require']);
 const MEMBERS = new Set(['Math.random', 'process.env', 'Number.EPSILON', 'Number.parseFloat']);
+// Integers only (CLAUDE.md non-negotiable 2): Math is allowed only for functions that keep an integer an integer.
+const MATH_ALLOWED = new Set(['max', 'min', 'abs']);
 const BANNED_TEXT = /prisma|@\/(core|modules|app)\b|anthropic|openai/i;
 // The one place allowed to divide (PRD design rule 2): num.ts, function idiv.
 const DIVISION_HOME = { file: 'num.ts', fn: 'idiv' };
@@ -38,6 +40,14 @@ for (const f of files) {
     if (ts.isPropertyAccessExpression(n)) {
       const name = `${n.expression.getText(sf)}.${n.name.text}`;
       if (MEMBERS.has(name)) problems.push(`${at(n)}: ${name}`);
+      else if (n.expression.getText(sf) === 'Math' && !MATH_ALLOWED.has(n.name.text)) problems.push(`${at(n)}: ${name} (only Math.max, min, abs)`);
+    }
+    // A float literal: a fractional part, or a negative exponent (1.5, .5, 2e-3). Integer forms (10, 1e3, 0x1f) pass.
+    if (ts.isNumericLiteral(n) && /\.|e-/i.test(n.getText(sf)) && !/^0[xob]/i.test(n.getText(sf))) {
+      problems.push(`${at(n)}: float literal ${n.getText(sf)}`);
+    }
+    if (ts.isBinaryExpression(n) && (n.operatorToken.kind === ts.SyntaxKind.AsteriskAsteriskToken || n.operatorToken.kind === ts.SyntaxKind.AsteriskAsteriskEqualsToken)) {
+      problems.push(`${at(n)}: '**' (a negative exponent gives a float)`);
     }
     if (
       ts.isBinaryExpression(n) &&

@@ -1,5 +1,5 @@
 'use client';
-import { useActionState } from 'react';
+import { useActionState, useSyncExternalStore } from 'react';
 import type { FieldDef, FieldError } from '@/lib/desk/forms';
 
 // The submit form (D-045): unlike the template's ActionForm, it keeps what was typed when the server finds a field
@@ -43,14 +43,21 @@ function Input({ f, value, invalid }: { f: FieldDef; value?: string; invalid: bo
   }
 }
 
+// D-063: false in the server render and during hydration, true once React has attached. The fields stay disabled until
+// then, so nothing typed before hydration can be dropped or swapped for the prefill (a person on a slow load, or
+// Playwright, which waits for an enabled field before it fills one). The form needs JavaScript to submit anyway.
+const noSubscribe = () => () => {};
+const useHydrated = () => useSyncExternalStore(noSubscribe, () => true, () => false);
+
 export function SubmitForm({ action, type, fields, initial }: { action: (form: FormData) => Promise<State | undefined>; type: string; fields: FieldDef[]; initial: Record<string, string> }) {
   const [state, submit, pending] = useActionState(async (_: State, form: FormData) => (await action(form)) ?? null, null);
+  const hydrated = useHydrated();
   const raw = state?.raw ?? initial;
   const errs = new Map((state?.fieldErrors ?? []).map((e) => [e.key, e.code]));
   return (
     <form action={submit}>
       {state?.error && <p role="alert">{state.error}</p>}
-      <fieldset key={JSON.stringify(raw)} disabled={pending}>
+      <fieldset key={JSON.stringify(raw)} disabled={pending || !hydrated}>
         <input type="hidden" name="type" value={type} />
         {fields.map((f) => (
           <p key={f.key}>

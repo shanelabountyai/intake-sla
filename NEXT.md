@@ -1,5 +1,13 @@
 # NEXT
 
+## ▶ 2026-12-08 (local, Sonnet): PR #12 merged on Shane's choice (D-064). **No next item.** **Not deployed.**
+
+CI on `4724094`: `npm test` 782 passed / 25 skipped, e2e 20 passed. One green e2e run does not show D-063 fixed the
+cause; the replaced brief was seen once. Nothing was run on the laptop. `gh variable list` printed nothing, so
+`RLS_ENFORCE` is not set. The "You:" steps below still stand.
+
+---
+
 ## ▶ 2026-12-08 (cloud, Opus, Shane in chat): "go with your recos" (D-061). Branch `reco-2026-12-08`, one draft PR. PR #7 merged as the review record. **Not deployed.**
 
 Replaces the three "You:" steps of the two 2026-12-08 sections below: the thesis is reworded, and the history and
